@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--mag:#c2185b;--mag-d:#8e0e42;--rose:#fde7ef;--rose2:#f8cfdd;--gold:#c9962b;--gold-l:#f3d58a;--ink:#3a1626;--muted:#7d5a68;--bg:#fff;--line:#f1d6e0;--ok:#1e7a46;--r:16px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
 body{margin:0;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15;margin:0}
 a{color:var(--mag)}button,input,select,textarea{font:inherit}
@@ -254,7 +254,7 @@ footer a.wa{color:#3ddc84;font-weight:700;display:inline-block}
 <!-- Fiche produit -->
 <dialog id="pd"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="dlg"><img id="pdImg" alt=""><div class="in">
   <span class="tag" id="pdTag"></span><h2 id="pdName"></h2><p id="pdDesc" style="margin:0;color:var(--muted)"></p><p id="pdFmt" style="margin:0;font-size:14px"></p>
-  <label class="f" id="pdFlavWrap">Saveur<select id="pdFlav"></select></label>
+  <label class="f" id="pdFlavWrap">Option<select id="pdFlav"></select></label>
   <div class="opts" id="pdOpts"></div>
   <button class="btn btn-mag" type="button" id="pdAdd">Ajouter au panier</button>
 </div></div></dialog>
