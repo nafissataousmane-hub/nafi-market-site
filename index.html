@@ -39,7 +39,7 @@ header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);bac
 .hero h1{font-size:clamp(34px,5vw,54px);margin:10px 0 14px}
 .hero h1 em{color:var(--mag);font-style:normal}
 .hero p{font-size:18px;color:var(--muted);max-width:520px}
-.hero .logo-big{width:min(320px,80%);justify-self:center;filter:drop-shadow(0 18px 30px rgba(194,24,91,.25))}
+.hero .logo-big{width:min(320px,80%);height:auto;aspect-ratio:1/1;justify-self:center;filter:drop-shadow(0 18px 30px rgba(194,24,91,.25))}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font-weight:700;cursor:pointer;text-decoration:none;min-height:48px}
 .btn-mag{background:var(--mag);color:#fff}.btn-mag:hover{background:var(--mag-d)}
 .btn-gold{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#3a2205}
@@ -168,7 +168,7 @@ footer a.wa{color:#3ddc84;font-weight:700;display:inline-block}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#accueil"><img src="img/logo.png" alt="" width="44" height="44"><b>Nafi Market</b></a>
+  <a class="brand" href="#accueil"><img src="img/logo-sm.webp" alt="" width="44" height="44"><b>Nafi Market</b></a>
   <nav aria-label="Menu"><a href="#boutique">Produits</a><a href="#apropos">À propos</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
   <div class="hicons">
   <button class="hb" type="button" id="installBtn" hidden aria-label="Installer l'application">📲</button>
@@ -192,7 +192,7 @@ footer a.wa{color:#3ddc84;font-weight:700;display:inline-block}
     <p style="margin-top:22px"><a class="btn btn-mag" href="#boutique">Voir les produits</a> <a class="btn btn-out" id="waHero" href="https://wa.me/2250508476253" target="_blank" rel="noopener">WhatsApp</a></p>
     <ul class="perks"><li>Livraison en Côte d'Ivoire</li><li>Prix par lot avantageux</li><li>Commande en 1 minute</li></ul>
   </div>
-  <img class="logo-big" src="img/logo.png" alt="Logo Nafi Market : la qualité du café à petit prix" width="320" height="320">
+  <img class="logo-big" src="img/logo-hd.webp" alt="Logo Nafi Market : la qualité du café à petit prix" width="320" height="320">
 </div></section>
 
 <section id="boutique"><div class="wrap">
@@ -231,7 +231,7 @@ footer a.wa{color:#3ddc84;font-weight:700;display:inline-block}
 </main>
 
 <footer id="contact"><div class="wrap">
-  <img src="img/logo.png" alt="Nafi Market" width="110" height="110" style="background:#fff;border-radius:50%;padding:4px">
+  <img src="img/logo-hd.webp" loading="lazy" alt="Nafi Market" width="110" height="110" style="background:#fff;border-radius:50%;padding:4px">
   <p style="font-size:18px;margin:14px 0">La qualité du café à petit prix.</p>
   <p><a class="wa" id="waFoot" href="https://wa.me/2250508476253" target="_blank" rel="noopener">WhatsApp : <span id="telLink">05 08 47 62 53</span></a></p>
   <div class="fcols">
@@ -244,7 +244,7 @@ footer a.wa{color:#3ddc84;font-weight:700;display:inline-block}
 <dialog id="listDlg"><button class="x" type="button" data-close aria-label="Fermer">×</button><div style="padding:22px"><h2 id="listTitle" style="font-size:24px;margin-bottom:12px"></h2><div id="listBody"></div></div></dialog>
 <button class="ask" id="askBtn" type="button">💬 Une question ?</button>
 <section class="chat" id="chat" aria-label="Assistant Nafi Market" style="padding:0">
-  <header><img src="img/logo.png" alt=""><div><b>Assistant Nafi Market</b><small>Réponses automatiques</small></div><button type="button" id="chatClose" aria-label="Fermer">×</button></header>
+  <header><img src="img/logo-sm.webp" alt=""><div><b>Assistant Nafi Market</b><small>Réponses automatiques</small></div><button type="button" id="chatClose" aria-label="Fermer">×</button></header>
   <div class="log" id="log" aria-live="polite"></div>
   <div class="qs" id="qs"></div>
   <form id="chatForm"><label class="sr" for="chatIn">Votre question</label><input id="chatIn" maxlength="300" placeholder="Écrivez votre question…" autocomplete="off"><button type="submit">Envoyer</button></form>
@@ -335,7 +335,7 @@ async function loadCatalog(){
     const sv=Array.isArray(p.saveurs)?p.saveurs.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().slice(0,40)):null;
     return{id:p.id,nom:str(p.nom,80)||L.nom,type:str(p.type,40)||L.type||"Autres produits",marque:str(p.categorie,40)||L.marque||"",tag:str(p.presentation,80)||L.tag||str(p.format,80),desc:str(p.description,400)||L.desc||"",
       saveurs:sv?(sv.length?sv:undefined):L.saveurs,photoMaj:Number(p.photoMaj)||0,
-      prix:Number(p.prix),lots:Array.isArray(p.lots)?p.lots.map(l=>({qte:Number(l.qte),prix:Number(l.prix)})):[],dispo:true,ordre:p.ordre??(100+i),img:LOCAL[p.id]?"img/"+p.id+".jpg":"img/logo.png"}});
+      prix:Number(p.prix),lots:Array.isArray(p.lots)?p.lots.map(l=>({qte:Number(l.qte),prix:Number(l.prix)})):[],dispo:true,ordre:p.ordre??(100+i),img:LOCAL[p.id]?"img/"+p.id+".jpg":"img/logo-hd.webp"}});
   loadPhotos();
   console.info("[Nafi] catalogue du logiciel chargé :",CATALOG.length,"produits");
  }catch(e){console.info("[Nafi] catalogue du logiciel indisponible, catalogue intégré utilisé :",e.message)}
