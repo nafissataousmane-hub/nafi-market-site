@@ -105,6 +105,7 @@ label.f input:focus,label.f select:focus,label.f textarea:focus{outline:0;border
 .line img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--rose)}
 .line small{color:var(--muted)}
 .rm{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px 0}
+.subt{display:flex;justify-content:space-between;font-size:16px;padding:8px 0 4px;color:var(--muted)}
 .tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;border-top:2px dashed var(--line);padding-top:12px}
 .note{font-size:14px;color:var(--muted);background:var(--rose);border-radius:12px;padding:10px 12px}
 .err{color:#b00020;font-weight:500}
@@ -223,7 +224,7 @@ footer a.wa{color:#3ddc84;font-weight:700;display:inline-block}
 
 <section id="faq"><div class="wrap">
   <div class="sec-head"><div><h2>Questions fréquentes</h2></div></div>
-  <details><summary>Combien coûte la livraison ?</summary><p>Les frais dépendent de votre ville et de votre quartier. Ils vous sont annoncés au moment de la confirmation, avant la livraison.</p></details>
+  <details><summary>Combien coûte la livraison ?</summary><p id="faqDel">Les frais dépendent de votre ville et de votre quartier. Ils vous sont annoncés au moment de la confirmation, avant la livraison.</p></details>
   <details><summary>Comment payer ?</summary><p id="faqPay">Le mode de paiement vous est indiqué lors de la confirmation de votre commande. Aucun paiement n'est demandé sur ce site.</p></details>
   <details><summary>Ma commande est-elle bien reçue ?</summary><p>Après validation, un numéro de commande s'affiche. Vous pouvez aussi l'envoyer sur WhatsApp pour aller plus vite.</p></details>
   <details id="faqInstall"><summary>Comment installer Nafi Market sur mon téléphone ?</summary><p><b>Android :</b> touchez le bouton « Installer » en haut du site, ou ouvrez le menu ⋮ de Chrome puis « Installer l'application » / « Ajouter à l'écran d'accueil ».<br><b>iPhone :</b> dans Safari, touchez le bouton Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».<br>L'icône Nafi Market apparaît alors avec vos applications.</p></details>
@@ -268,12 +269,14 @@ footer a.wa{color:#3ddc84;font-weight:700;display:inline-block}
     <div id="cartLines"></div>
     <p id="cartEmpty" class="note">Votre panier est vide. Ajoutez un produit depuis la boutique.</p>
     <div id="cartTot" class="tot"><span>Total produits</span><span id="total">0 FCFA</span></div>
-    <p class="note">Frais de livraison ou d'expédition à la charge du client, selon votre ville. Ils vous seront confirmés.</p>
+    <div id="delTot" hidden><div class="subt"><span id="delLbl">Livraison</span><span id="delAmt"></span></div><div class="tot"><span>Total à payer</span><span id="grand"></span></div></div>
+    <p class="note" id="delNote">Frais de livraison ou d'expédition à la charge du client, selon votre ville. Ils vous seront confirmés.</p>
     <form id="form" novalidate>
       <div style="display:flex;flex-direction:column;gap:10px">
         <label class="f">Nom et prénom *<input id="nom" maxlength="80" autocomplete="name" required></label>
         <label class="f">Téléphone *<input id="tel" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="07 00 00 00 00" required></label>
         <label class="f">Ville et quartier de livraison *<input id="lieu" maxlength="120" required placeholder="Ex. : Abidjan, Cocody Angré"></label>
+        <fieldset id="delBox" hidden style="border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:0"><legend style="font-weight:500;padding:0 6px">Livraison ou expédition *</legend><div id="delList" style="display:flex;flex-direction:column;gap:8px"></div></fieldset>
         <fieldset id="payBox" hidden style="border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:0"><legend style="font-weight:500;padding:0 6px">Moyen de paiement *</legend><div id="payList" style="display:flex;flex-direction:column;gap:8px"></div></fieldset>
         <label class="f">Précision (facultatif)<textarea id="prec" maxlength="300" rows="2"></textarea></label>
         <p class="err" id="ferr" role="alert"></p>
@@ -288,6 +291,7 @@ footer a.wa{color:#3ddc84;font-weight:700;display:inline-block}
 /* ===== Réglages : base de données Firebase de Nafi Market (lecture du catalogue, dépôt des commandes) ===== */
 const FB={projectId:"nafi-market",apiKey:"AIzaSyCVf7kubZAEv5z6wNIkPiLKV_CT_gPpYKo",uid:"h9Ji5LO52ghPE282dLldt7H0uHH3"};
 let PHONE="2250508476253";
+let DELIV=[],FREE=null; /* zones et frais de livraison/expédition, réglés dans le logiciel */
 let PAY=[]; /* moyens de paiement, réglés par la propriétaire dans le logiciel (nom, numéro, consigne) */
 
 /* Textes et photos du site, rangés par identifiant de produit du logiciel.
@@ -331,6 +335,8 @@ async function loadCatalog(){
   const d=fromFs({mapValue:{fields:(await r.json()).fields||{}}});
   if(!Array.isArray(d.produits)||!d.produits.length)throw new Error("catalogue vide");
   if(Array.isArray(d.paiements))PAY=d.paiements.filter(x=>x&&typeof x.nom==="string"&&x.nom.trim()&&typeof x.numero==="string"&&x.numero.trim()).map(x=>({nom:x.nom.trim().slice(0,40),numero:x.numero.trim().slice(0,30),consigne:typeof x.consigne==="string"?x.consigne.slice(0,200):""}));
+  if(Array.isArray(d.livraisons))DELIV=d.livraisons.filter(x=>x&&typeof x.zone==="string"&&x.zone.trim()).map(x=>({type:x.type==="expedition"?"expedition":"livraison",zone:x.zone.trim().slice(0,60),prix:(typeof x.prix==="number"&&x.prix>=0&&x.prix<=1e6)?x.prix:null,delai:typeof x.delai==="string"?x.delai.trim().slice(0,60):"",consigne:typeof x.consigne==="string"?x.consigne.trim().slice(0,200):""}));
+  FREE=(typeof d.livraisonGratuiteDes==="number"&&d.livraisonGratuiteDes>0)?d.livraisonGratuiteDes:null;
   if(typeof d.whatsapp==="string"&&/^\d{8,15}$/.test(d.whatsapp))PHONE=d.whatsapp;
   CATALOG=d.produits.filter(p=>p&&p.id&&p.dispo!==false&&Number(p.prix)>0).map((p,i)=>{const L=LOCAL[p.id]||{};
     const str=(v,m)=>typeof v==="string"&&v.trim()?v.trim().slice(0,m):"";
@@ -341,7 +347,7 @@ async function loadCatalog(){
   loadPhotos();
   console.info("[Nafi] catalogue du logiciel chargé :",CATALOG.length,"produits");
  }catch(e){console.info("[Nafi] catalogue du logiciel indisponible, catalogue intégré utilisé :",e.message)}
- setPhone();renderPay();renderMenuCats();buildFilters();renderGrid();renderCart();
+ setPhone();renderPay();renderDel();renderMenuCats();buildFilters();renderGrid();renderCart();
 }
 /* Photos envoyées depuis le logiciel (prioritaires sur les affiches du site) */
 async function loadPhotos(){for(const p of CATALOG.filter(x=>x.photoMaj>0)){try{
@@ -395,7 +401,7 @@ function lines(){return Object.entries(cart).map(([key,q])=>{const[id,k,fl]=key.
 function renderCart(){const L=lines();let tot=0,n=0;
  $("#cartLines").innerHTML=L.map(x=>{tot+=x.total;n+=x.q*x.o.qte;return`<div class="line"><img src="${esc(x.p.img)}" alt=""><div><b>${esc(x.nom)}</b><br><small>${esc(x.option)} · ${fmt(x.o.prix)}</small><br><button class="rm" type="button" data-rm="${esc(x.key)}">Retirer</button></div>
  <div class="qty"><button type="button" data-q="${esc(x.key)}" data-d="-1" aria-label="Moins">−</button><output>${x.q}</output><button type="button" data-q="${esc(x.key)}" data-d="1" aria-label="Plus">+</button></div></div>`}).join("");
- $("#cartEmpty").hidden=L.length>0;$("#cartTot").hidden=!L.length;$("#form").hidden=!L.length;$("#total").textContent=fmt(tot);$("#cartCount").textContent=n;$("#bnavCount").textContent=n;$("#bnavCount").hidden=!n;return{L,tot}}
+ $("#cartEmpty").hidden=L.length>0;$("#cartTot").hidden=!L.length;$("#form").hidden=!L.length;$("#total").textContent=fmt(tot);{const d=delOf();$("#delTot").hidden=!(L.length&&d);if(d){const f=feeOf(d,tot);$("#delLbl").textContent=(d.type==="expedition"?"Expédition":"Livraison")+" – "+d.zone;$("#delAmt").textContent=feeTxt(d,tot);$("#grand").textContent=fmt(tot+(f||0))+(f===null?" + frais":"")}}$("#cartCount").textContent=n;$("#bnavCount").textContent=n;$("#bnavCount").hidden=!n;return{L,tot}}
 $("#cartLines").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.rm){delete cart[b.dataset.rm];saveCart()}else if(b.dataset.q){const k=b.dataset.q;cart[k]=Math.max(0,Math.min(99,(cart[k]||0)+Number(b.dataset.d)));if(!cart[k])delete cart[k];saveCart()}});
 function openCart(){$("#drawer").classList.add("open");$("#veil").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#done").hidden=true}
@@ -404,11 +410,22 @@ $("#openCart").onclick=openCart;$("#closeCart").onclick=closeCart;$("#veil").onc
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart()});
 
 function renderPay(){if(PAY.length)$("#faqPay").textContent="Vous choisissez votre moyen de paiement en validant la commande ("+PAY.map(x=>x.nom).join(", ")+"). Le numéro s'affiche après la commande. Nafi Market vérifie la réception avant de préparer l'envoi.";$("#payBox").hidden=!PAY.length;$("#payList").innerHTML=PAY.map((x,i)=>`<label style="display:flex;gap:10px;align-items:center;cursor:pointer;min-height:40px"><input type="radio" name="pay" value="${i}" style="width:20px;height:20px;accent-color:var(--mag)"><b>${esc(x.nom)}</b></label>`).join("")}
+/* ===== Livraison et expédition ===== */
+const delOf=()=>{const r=document.querySelector('input[name="del"]:checked');if(!r)return null;if(r.value==="autre")return{type:"autre",zone:"Autre ville (frais à confirmer)",prix:null};return DELIV[Number(r.value)]||null};
+function feeOf(d,tot){if(!d||d.prix===null)return null;if(FREE&&d.type==="livraison"&&tot>=FREE)return 0;return d.prix}
+const feeTxt=(d,tot)=>{const f=feeOf(d,tot);return f===null?"à confirmer":f===0?"offerte":fmt(f)};
+function renderDel(){const has=DELIV.length>0;$("#delBox").hidden=!has;if(!has)return;
+ const grp=(t,h)=>{const it=DELIV.map((x,i)=>[x,i]).filter(([x])=>x.type===t);return it.length?`<b style="font-size:14px;color:var(--muted)">${h}</b>`+it.map(([x,i])=>`<label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:40px"><input type="radio" name="del" value="${i}" style="width:20px;height:20px;accent-color:var(--mag);margin-top:2px"><span><b>${esc(x.zone)}</b> : ${x.prix===null?"à confirmer":fmt(x.prix)}${x.delai?"<br><small>"+esc(x.delai)+"</small>":""}${x.consigne?"<br><small>"+esc(x.consigne)+"</small>":""}</span></label>`).join(""):""};
+ $("#delList").innerHTML=grp("livraison","Livraison")+grp("expedition","Expédition (autres villes)")+`<label style="display:flex;gap:10px;align-items:center;cursor:pointer;min-height:40px"><input type="radio" name="del" value="autre" style="width:20px;height:20px;accent-color:var(--mag)"><span>Ma ville n'est pas dans la liste (frais à confirmer)</span></label>`;
+ $("#delNote").textContent="Choisissez votre zone ci-dessous : les frais s'ajoutent au total."+(FREE?" Livraison offerte dès "+fmt(FREE)+" d'achat.":"");
+ const li=t=>DELIV.filter(x=>x.type===t).map(x=>x.zone+" : "+(x.prix===null?"à confirmer":fmt(x.prix))+(x.delai?" ("+x.delai+")":"")).join(" ; ");
+ const a=li("livraison"),b=li("expedition");$("#faqDel").textContent=(a?"Livraison : "+a+". ":"")+(b?"Expédition : "+b+". ":"")+(FREE?"Livraison offerte dès "+fmt(FREE)+" d'achat. ":"")+"Pour une autre ville, les frais vous sont confirmés par Nafi Market.";}
+$("#delList").addEventListener("change",()=>renderCart());
 /* ===== Validation de la commande : enregistrement dans la base + WhatsApp ===== */
-function waText(L,tot,c,num){let t=`Bonjour Nafi Market, je voudrais commander${num?" (commande n° "+num+")":""} :\n`+L.map(x=>`- ${x.q} × ${x.nom} (${x.option}) = ${fmt(x.total)}`).join("\n")+`\nTotal produits : ${fmt(tot)}\nNom : ${c.nom}\nTéléphone : ${c.tel}\nLivraison : ${c.lieu}`;if(c.precision)t+=`\nPrécision : ${c.precision}`;return t}
-async function saveOrder(L,tot,c,pay){
+function waText(L,tot,c,num,d){let t=`Bonjour Nafi Market, je voudrais commander${num?" (commande n° "+num+")":""} :\n`+L.map(x=>`- ${x.q} × ${x.nom} (${x.option}) = ${fmt(x.total)}`).join("\n")+`\nTotal produits : ${fmt(tot)}`+(d?`\n${d.type==="expedition"?"Expédition":"Livraison"} (${d.zone}) : ${feeTxt(d,tot)}\nTotal à payer : ${fmt(tot+(feeOf(d,tot)||0))}${feeOf(d,tot)===null?" + frais":""}`:"")+`\nNom : ${c.nom}\nTéléphone : ${c.tel}\nLivraison : ${c.lieu}`;if(c.precision)t+=`\nPrécision : ${c.precision}`;return t}
+async function saveOrder(L,tot,c,pay,d){
  const id=(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).toUpperCase();
- const fields={client:c,lignes:L.map(x=>({id:x.id,nom:x.nom,option:x.option,qte:x.q,prixUnit:x.o.prix,total:x.total})),total:tot,statut:"nouvelle",paiement:"non payée",source:"site"};if(pay)fields.modePaiement=pay.nom;
+ const fields={client:c,lignes:L.map(x=>({id:x.id,nom:x.nom,option:x.option,qte:x.q,prixUnit:x.o.prix,total:x.total})),total:tot,statut:"nouvelle",paiement:"non payée",source:"site"};if(pay)fields.modePaiement=pay.nom;if(d){fields.zoneLivraison=d.zone.slice(0,60);const f=feeOf(d,tot);if(f!==null)fields.fraisLivraison=f}
  const name=`projects/${FB.projectId}/databases/(default)/documents/boutiques/${FB.uid}/commandesSite/${id}`;
  const body={writes:[{update:{name,fields:toFs(fields).mapValue.fields},currentDocument:{exists:false},updateTransforms:[{fieldPath:"creeLe",setToServerValue:"REQUEST_TIME"}]}]};
  const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents:commit?key=${FB.apiKey}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
@@ -420,15 +437,17 @@ $("#form").addEventListener("submit",async e=>{e.preventDefault();const{L,tot}=r
  if(!/^[+\d][\d\s.-]{7,19}$/.test(c.tel)){err.textContent="Indiquez un numéro de téléphone valide.";$("#tel").focus();return}
  if(c.lieu.length<2){err.textContent="Indiquez votre ville et votre quartier.";$("#lieu").focus();return}
  const pr=document.querySelector('input[name="pay"]:checked');const pay=PAY.length?(pr?PAY[Number(pr.value)]:null):null;
+ const dl=DELIV.length?delOf():null;if(DELIV.length&&!dl){err.textContent="Choisissez votre zone de livraison ou d'expédition.";return}
  if(PAY.length&&!pay){err.textContent="Choisissez un moyen de paiement.";return}
+ const fee=dl?feeOf(dl,tot):null,toPay=tot+(fee||0);
  const b=$("#send");b.disabled=true;b.textContent="Envoi en cours…";let num=null;
- try{num=await saveOrder(L,tot,c,pay)}catch(x){console.warn("[Nafi] commande non enregistrée :",x.message)}
- const wa=`https://wa.me/${PHONE}?text=`+encodeURIComponent(waText(L,tot,c,num)+(pay?`\nPaiement : ${pay.nom}`:""));
- const payHtml=pay?`<div class="note" style="margin-top:10px"><b>Paiement par ${esc(pay.nom)}</b><br>Numéro : <b>${esc(pay.numero)}</b>${pay.consigne?"<br>"+esc(pay.consigne):""}<br>Montant des produits : <b>${fmt(tot)}</b>, plus les frais de livraison qui vous seront confirmés. Votre commande est marquée payée après vérification par Nafi Market.</div>`:"";
+ try{num=await saveOrder(L,tot,c,pay,dl)}catch(x){console.warn("[Nafi] commande non enregistrée :",x.message)}
+ const wa=`https://wa.me/${PHONE}?text=`+encodeURIComponent(waText(L,tot,c,num,dl)+(pay?`\nPaiement : ${pay.nom}`:""));
+ const payHtml=pay?`<div class="note" style="margin-top:10px"><b>Paiement par ${esc(pay.nom)}</b><br>Numéro : <b>${esc(pay.numero)}</b>${pay.consigne?"<br>"+esc(pay.consigne):""}<br>${dl&&fee!==null?`Montant à payer : <b>${fmt(toPay)}</b> (produits ${fmt(tot)} + ${dl.type==="expedition"?"expédition":"livraison"} ${feeTxt(dl,tot)}).`:`Montant des produits : <b>${fmt(tot)}</b>, plus les frais de livraison qui vous seront confirmés.`} Votre commande est marquée payée après vérification par Nafi Market.</div>`:"";
  $("#done").innerHTML=num?`<div class="okbox"><b>Merci ${esc(c.nom)} ! Votre commande n° ${esc(num)} est bien enregistrée.</b><br>Nafi Market vous appelle au ${esc(c.tel)} pour confirmer la livraison.</div>${payHtml}<p><a class="btn btn-gold" style="width:100%" href="${wa}" target="_blank" rel="noopener">Envoyer aussi sur WhatsApp</a></p>`
   :`<div class="note"><b>Dernière étape :</b> envoyez votre commande sur WhatsApp pour que Nafi Market la reçoive.</div>${payHtml}<p><a class="btn btn-mag" style="width:100%" href="${wa}" target="_blank" rel="noopener">Envoyer ma commande sur WhatsApp</a></p>`;
  $("#done").hidden=false;b.disabled=false;b.textContent="Valider ma commande";
- if(num){try{const H=JSON.parse(localStorage.getItem("nafi.orders")||"[]");H.unshift({num,date:new Date().toLocaleDateString("fr-FR"),total:tot,mode:pay?pay.nom:"",lignes:L.map(x=>x.q+" × "+x.nom+" ("+x.option+")")});localStorage.setItem("nafi.orders",JSON.stringify(H.slice(0,30)))}catch(e){}cart={};saveCart();$("#form").reset();$("#done").hidden=false}
+ if(num){try{const H=JSON.parse(localStorage.getItem("nafi.orders")||"[]");H.unshift({num,date:new Date().toLocaleDateString("fr-FR"),total:toPay,mode:pay?pay.nom:"",lignes:L.map(x=>x.q+" × "+x.nom+" ("+x.option+")")});localStorage.setItem("nafi.orders",JSON.stringify(H.slice(0,30)))}catch(e){}cart={};saveCart();$("#form").reset();$("#done").hidden=false}
  $("#done").scrollIntoView({behavior:"smooth"})});
 
 /* ===== Assistant automatique (Gemini via Firebase AI Logic, projet Firebase de Nafi Market) ===== */
@@ -436,7 +455,7 @@ const AI={appId:"1:166288504533:web:2a40e91ecdbd7c75c5145c",models:["gemini-3.5-
 function aiContext(){return{boutique:"Nafi Market, vente en ligne de cafés et cappuccinos en Côte d'Ivoire",slogan:"La qualité du café à petit prix.",whatsapp_et_telephone:$("#telLink").textContent,
  produits:CATALOG.map(p=>({nom:p.nom,marque:p.marque,type:p.type,presentation:p.tag,description:p.desc,saveurs:p.saveurs||null,prix_1_paquet_FCFA:p.prix,offres_par_lot:optsOf(p).slice(1).map(o=>o.l+" : "+o.prix+" FCFA")})),
  commander:"Sur ce site : toucher un produit, choisir la quantité, « Ajouter au panier », puis ouvrir le panier et valider avec nom, téléphone et lieu de livraison. Un numéro de commande s'affiche ; on peut aussi envoyer la commande sur WhatsApp. Nafi Market rappelle le client pour confirmer.",
- livraison:"Livraison partout en Côte d'Ivoire. Les frais de livraison ou d'expédition sont à la charge du client, selon la ville et le quartier ; ils sont annoncés lors de la confirmation. Aucun délai précis n'est publié.",
+ livraison:DELIV.length?{tarifs:DELIV.map(x=>({type:x.type,zone:x.zone,prix_FCFA:x.prix===null?"à confirmer":x.prix,delai:x.delai||"non précisé"})),livraison_offerte_des_FCFA:FREE,autres_villes:"frais confirmés par Nafi Market sur WhatsApp ou par téléphone"}:"Livraison partout en Côte d'Ivoire. Les frais de livraison ou d'expédition sont à la charge du client, selon la ville et le quartier ; ils sont annoncés lors de la confirmation. Aucun délai précis n'est publié.",
  paiement:PAY.length?{moyens_acceptes:PAY.map(x=>x.nom),fonctionnement:"Le client choisit le moyen en validant sa commande ; le numéro à utiliser s'affiche alors. Le paiement se fait par transfert, hors du site ; Nafi Market vérifie la réception puis confirme."}:"Le mode de paiement est indiqué au client lors de la confirmation de la commande.",
  gros:"Vente en gros possible : prix au carton communiqués sur WhatsApp."}}
 const AI_SYS=`Tu es l'assistant automatique du site de Nafi Market (cafés et cappuccinos, Côte d'Ivoire). Tu réponds aux clients en français, poliment, chaleureusement et en 1 à 4 phrases courtes. Prix en FCFA.
