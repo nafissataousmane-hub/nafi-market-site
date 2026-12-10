@@ -202,7 +202,7 @@ footer a.wa{color:#3ddc84;font-weight:700;display:inline-block}
     <label class="search"><span aria-hidden="true">🔍</span><span class="sr">Rechercher</span><input id="q" type="search" placeholder="Rechercher un café…" autocomplete="off"></label>
     <label><span class="sr">Trier</span><select class="sort" id="sort"><option value="ordre">Ordre conseillé</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option><option value="nom">Nom A → Z</option></select></label>
   </div>
-  <div class="chips" id="cats" role="group" aria-label="Filtrer par type"></div>
+  <div id="cats" hidden></div>
   <div class="chips" id="brands" role="group" aria-label="Filtrer par marque"></div>
   <div class="grid" id="grid" aria-live="polite"></div>
 </div></section>
@@ -491,8 +491,8 @@ var FAV;
 }
 function renderFavCount(){$("#favCount").textContent=FAV.size}
 $("#grid").addEventListener("click",e=>{const b=e.target.closest("[data-favid]");if(!b)return;e.stopPropagation();const id=b.dataset.favid;FAV.has(id)?FAV.delete(id):FAV.add(id);try{localStorage.setItem("nafi.fav",JSON.stringify([...FAV]))}catch(x){}renderFavCount();renderGrid()},true);
-function renderMenuCats(){$("#menuCats").innerHTML=[...new Set(CATALOG.map(p=>p.type))].map(t=>`<a href="#boutique" data-type="${esc(t)}">${esc(t)}</a>`).join("")}
-$("#menuCats").addEventListener("click",e=>{const a=e.target.closest("[data-type]");if(a){F.type=a.dataset.type;buildFilters();renderGrid()}});
+function renderMenuCats(){$("#menuCats").innerHTML=[...new Set(CATALOG.map(p=>p.marque).filter(Boolean))].map(t=>`<a href="#boutique" data-type="${esc(t)}">${esc(t)}</a>`).join("")}
+$("#menuCats").addEventListener("click",e=>{const a=e.target.closest("[data-type]");if(a){F.type="Tout";F.marque=a.dataset.type;buildFilters();renderGrid()}});
 
 $("#yr").textContent=new Date().getFullYear();renderFavCount();renderMenuCats();
 buildFilters();renderGrid();renderCart();loadCatalog();
