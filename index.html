@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nafi Market · La qualité du café à petit prix</title>
+<meta name="claude:search" content="Boutique en ligne de cafés et cappuccinos en rose magenta, blanc et or. On parcourt les produits par type et par marque, on ouvre une fiche, on remplit un panier et on valide une commande avec nom, téléphone et lieu de livraison, puis on peut l'envoyer sur WhatsApp. Un assistant automatique répond aux questions des clients.">
+<meta name="description" content="Nafi Market : cafés et cappuccinos Good Day, Tora Bika, Golden, Delizio Caffino, Topcafé, Tendé. Commande en ligne, livraison en Côte d'Ivoire.">
+<meta name="theme-color" content="#c2185b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--mag:#c2185b;--mag-d:#8e0e42;--rose:#fde7ef;--rose2:#f8cfdd;--gold:#c9962b;--gold-l:#f3d58a;--ink:#3a1626;--muted:#7d5a68;--bg:#fff;--line:#f1d6e0;--ok:#1e7a46;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--mag)}button,input,select,textarea{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* Barre du haut */
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700}
+.brand img{width:44px;height:44px}
+.brand b{font-family:"Playfair Display",serif;font-size:20px;color:var(--mag)}
+.top nav{margin-left:auto;display:flex;gap:18px}
+.top nav a{text-decoration:none;color:var(--ink);font-weight:500}
+.cartbtn{margin-left:8px;position:relative;border:0;background:var(--mag);color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px}
+@media(max-width:430px){#installBtn{padding:10px 12px}.brand b{display:none}}
+.cartbtn span{display:inline-block;min-width:22px;margin-left:6px;background:#fff;color:var(--mag);border-radius:999px;padding:0 6px;font-size:13px}
+@media(max-width:720px){.top nav{display:none}.cartbtn{margin-left:auto}}
+/* Bannière */
+.hero{background:radial-gradient(circle at 85% 20%,var(--rose2),transparent 55%),linear-gradient(135deg,#fff 0%,var(--rose) 100%);border-bottom:4px solid var(--gold)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding-top:48px;padding-bottom:48px}
+.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.hero h1{font-size:clamp(34px,5vw,54px);margin:10px 0 14px}
+.hero h1 em{color:var(--mag);font-style:normal}
+.hero p{font-size:18px;color:var(--muted);max-width:520px}
+.hero .logo-big{width:min(320px,80%);justify-self:center;filter:drop-shadow(0 18px 30px rgba(194,24,91,.25))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font-weight:700;cursor:pointer;text-decoration:none;min-height:48px}
+.btn-mag{background:var(--mag);color:#fff}.btn-mag:hover{background:var(--mag-d)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#3a2205}
+.btn-out{background:#fff;color:var(--mag);border:2px solid var(--mag)}
+.perks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;padding:0;list-style:none;color:var(--ink);font-weight:500}
+.perks li::before{content:"✦ ";color:var(--gold)}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr;padding-top:28px;padding-bottom:32px;text-align:center}.hero .logo-big{order:-1;width:180px}.hero p{margin:0 auto}.perks{justify-content:center}}
+/* Boutique */
+section{padding:44px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head h2{font-size:clamp(26px,3.4vw,36px)}
+.sec-head p{margin:6px 0 0;color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.search{flex:1 1 260px;display:flex;align-items:center;border:2px solid var(--line);border-radius:999px;padding:0 16px;background:#fff}
+.search input{border:0;outline:0;padding:12px 8px;width:100%;background:transparent}
+.search:focus-within{border-color:var(--mag)}
+select.sort{border:2px solid var(--line);border-radius:999px;padding:12px 16px;background:#fff;min-height:48px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:500;color:var(--ink);min-height:42px}
+.chip[aria-pressed="true"]{background:var(--mag);border-color:var(--mag);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(142,14,66,.06);transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card .ph{aspect-ratio:1/1;background:var(--rose);display:block;border:0;padding:0;cursor:pointer;width:100%}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.card h3{font-size:17px}
+.price{font-weight:700;color:var(--mag);font-size:17px}
+.lot{font-size:13px;color:var(--ok);font-weight:700}
+.card .act{margin-top:auto;display:flex;gap:8px}
+.card .act .btn{padding:10px 12px;min-height:44px;flex:1;font-size:14px}
+.off{opacity:.55}.off .act .btn{pointer-events:none}
+.badge-off{display:inline-block;background:#eee;color:#555;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700}
+.empty-res{padding:30px;text-align:center;color:var(--muted)}
+/* Fenêtres */
+dialog{border:0;border-radius:20px;padding:0;max-width:min(760px,94vw);width:100%;box-shadow:0 30px 80px rgba(58,22,38,.35)}
+dialog::backdrop{background:rgba(58,22,38,.55)}
+.dlg{display:grid;grid-template-columns:1fr 1fr}
+.dlg img{width:100%;height:100%;object-fit:cover;background:var(--rose)}
+.dlg .in{padding:22px;display:flex;flex-direction:column;gap:12px}
+.x{position:absolute;top:10px;right:10px;border:0;background:#fff;border-radius:999px;width:40px;height:40px;font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@media(max-width:640px){.dlg{grid-template-columns:1fr}.dlg img{max-height:46vh}}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.opt.sel{border-color:var(--mag);background:var(--rose)}
+.opt label{display:flex;gap:10px;align-items:center;cursor:pointer;flex:1}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:40px;height:40px;border-radius:999px;border:0;background:var(--rose);color:var(--mag);font-size:20px;font-weight:700;cursor:pointer}
+.qty output{min-width:26px;text-align:center;font-weight:700}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:500}
+label.f input,label.f select,label.f textarea{border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff;min-height:48px}
+label.f input:focus,label.f select:focus,label.f textarea:focus{outline:0;border-color:var(--mag)}
+/* Panier (tiroir) */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(440px,100vw);background:#fff;z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(58,22,38,.25)}
+.drawer.open{transform:none}
+.veil{position:fixed;inset:0;background:rgba(58,22,38,.5);z-index:40;display:none}.veil.open{display:block}
+.drawer header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.drawer .body{padding:16px 18px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:14px}
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center}
+.line img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--rose)}
+.line small{color:var(--muted)}
+.rm{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px 0}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;border-top:2px dashed var(--line);padding-top:12px}
+.note{font-size:14px;color:var(--muted);background:var(--rose);border-radius:12px;padding:10px 12px}
+.err{color:#b00020;font-weight:500}
+.okbox{background:#eaf7ef;border:1px solid #b9e3c8;border-radius:12px;padding:14px;color:#14532d}
+/* Infos */
+.infos{background:var(--rose)}
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.ib{background:#fff;border-radius:var(--r);padding:20px;border:1px solid var(--line)}
+.ib h3{font-size:20px;margin-bottom:8px;color:var(--mag)}
+.ib p{margin:0;color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+footer{background:var(--ink);color:#f7e7ee;padding:34px 0 90px}
+footer a{color:var(--gold-l)}
+.fg{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.wa-old{position:fixed;right:16px;bottom:16px;z-index:35;background:#25d366;color:#fff;border-radius:999px;padding:14px 18px;font-weight:700;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.ask{position:fixed;right:16px;bottom:16px;z-index:36;border:0;background:var(--mag);color:#fff;border-radius:999px;padding:14px 20px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(142,14,66,.35);min-height:52px}
+.chat{position:fixed;right:16px;bottom:16px;z-index:60;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100vh - 32px));background:#fff;border-radius:20px;box-shadow:0 24px 70px rgba(58,22,38,.35);display:none;flex-direction:column;overflow:hidden}
+.chat.open{display:flex}
+.chat header{background:linear-gradient(135deg,var(--mag),var(--mag-d));color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.chat header img{width:36px;height:36px;border-radius:50%;background:#fff}
+.chat header b{font-family:"Playfair Display",serif;font-size:18px}.chat header small{display:block;opacity:.85}
+.chat header button{margin-left:auto;border:0;background:rgba(255,255,255,.2);color:#fff;width:38px;height:38px;border-radius:999px;font-size:20px;cursor:pointer}
+.log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fffafc}
+.bub{max-width:86%;padding:10px 12px;border-radius:14px;line-height:1.45;white-space:pre-wrap}
+.bub.ai{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.bub.me{background:var(--mag);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.qs{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px;background:#fffafc}
+.qs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:14px;color:var(--ink)}
+.chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chat form input{flex:1;border:2px solid var(--line);border-radius:999px;padding:10px 14px;font-size:16px;min-height:46px}
+.chat form input:focus{outline:0;border-color:var(--mag)}
+.chat form button{border:0;background:var(--mag);color:#fff;border-radius:999px;padding:0 16px;font-weight:700;cursor:pointer}
+.chat .foot{font-size:12px;color:var(--muted);padding:0 12px 10px;text-align:center}
+.chat .foot a{font-weight:700}
+.hicons{display:flex;align-items:center;gap:6px;margin-left:auto}
+.top nav+.hicons{margin-left:18px}
+.hb{border:0;background:none;color:var(--ink);width:44px;height:44px;border-radius:999px;display:grid;place-items:center;cursor:pointer;position:relative;font-size:20px}
+.hb.bagb{background:var(--mag);color:#fff;width:48px;height:48px}
+.hb.bagb span{position:absolute;top:-4px;right:-4px;background:var(--gold);color:#3a2205;font-size:12px;font-weight:700;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.menu{position:fixed;inset:64px 0 0 0;background:#fff;z-index:29;overflow:auto;padding:8px 0 120px}
+.menu a{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);font-size:19px;color:var(--ink);text-decoration:none}
+.menu a.btn{justify-content:center;color:#fff;border:0;width:100%}
+.menu #menuCats a{padding-left:20px;font-size:16px;color:var(--muted)}
+.pill{background:var(--rose);color:var(--mag);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700}
+footer h4{font-family:"DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:#c9a9b6;margin:26px 0 10px;font-weight:500}
+footer a{display:block;color:#fff;text-decoration:none;padding:7px 0;font-size:17px}
+footer a.wa{color:#3ddc84;font-weight:700;display:inline-block}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 40px}
+.copy{border-top:1px solid rgba(255,255,255,.15);margin-top:26px;padding-top:16px;color:#c9a9b6;font-size:14px}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:34;background:#fff;border-top:1px solid var(--line);display:none;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.bnav a,.bnav button{border:0;background:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;text-decoration:none;cursor:pointer;min-width:64px;min-height:48px;justify-content:center;position:relative}
+.bnav a:first-child{color:var(--mag)}
+.bnav b{position:absolute;top:0;right:14px;background:var(--mag);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:999px;display:grid;place-items:center;padding:0 4px}
+.fav{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:var(--mag);font-size:19px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.card{position:relative}
+.ord{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+@media(max-width:720px){.bnav{display:flex}.ask{bottom:78px}.chat{bottom:76px;height:min(560px,calc(100vh - 100px))}footer{padding-bottom:120px}.top nav{display:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#accueil"><img src="img/logo.png" alt="" width="44" height="44"><b>Nafi Market</b></a>
+  <nav aria-label="Menu"><a href="#boutique">Produits</a><a href="#apropos">À propos</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
+  <div class="hicons">
+  <button class="hb" type="button" id="installBtn" hidden aria-label="Installer l'application">📲</button>
+  <button class="hb" type="button" data-search aria-label="Rechercher"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="hb bagb" id="openCart" type="button" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span id="cartCount">0</span></button>
+  <button class="hb" type="button" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<div class="menu" id="menu" hidden><div class="wrap">
+  <a href="#accueil">Accueil</a><a href="#boutique">Produits</a><div id="menuCats"></div><a href="#apropos">À propos</a><a href="#contact">Contact</a>
+  <a href="#" data-fav>Mes favoris <span class="pill" id="favCount">0</span></a><a href="#" data-orders>Mes commandes</a><a href="#faq">Livraison et questions</a><a href="#faqInstall" data-installlink>Installer l'application</a>
+  <a class="btn btn-mag" href="#boutique" style="margin-top:18px">Voir tous les produits</a>
+</div></div>
+
+<main id="accueil">
+<section class="hero" style="padding:0"><div class="wrap">
+  <div>
+    <div class="eyebrow">Nafi Market · Côte d'Ivoire</div>
+    <h1>La qualité du café <em>à petit prix.</em></h1>
+    <p>Cappuccinos et cafés Good Day, Tora Bika, Golden, Delizio Caffino, Topcafé et Tendé. Choisissez, commandez en ligne, nous vous rappelons pour la livraison.</p>
+    <p style="margin-top:22px"><a class="btn btn-mag" href="#boutique">Voir les produits</a> <a class="btn btn-out" id="waHero" href="https://wa.me/2250508476253" target="_blank" rel="noopener">WhatsApp</a></p>
+    <ul class="perks"><li>Livraison en Côte d'Ivoire</li><li>Prix par lot avantageux</li><li>Commande en 1 minute</li></ul>
+  </div>
+  <img class="logo-big" src="img/logo.png" alt="Logo Nafi Market : la qualité du café à petit prix" width="320" height="320">
+</div></section>
+
+<section id="boutique"><div class="wrap">
+  <div class="sec-head"><div><h2>Nos produits</h2><p>Prix en FCFA. Touchez un produit pour voir le détail.</p></div></div>
+  <div class="tools">
+    <label class="search"><span aria-hidden="true">🔍</span><span class="sr">Rechercher</span><input id="q" type="search" placeholder="Rechercher un café…" autocomplete="off"></label>
+    <label><span class="sr">Trier</span><select class="sort" id="sort"><option value="ordre">Ordre conseillé</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option><option value="nom">Nom A → Z</option></select></label>
+  </div>
+  <div class="chips" id="cats" role="group" aria-label="Filtrer par type"></div>
+  <div class="chips" id="brands" role="group" aria-label="Filtrer par marque"></div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</div></section>
+
+<section class="infos" id="livraison"><div class="wrap">
+  <div class="sec-head"><div><h2>Comment ça marche</h2></div></div>
+  <div class="ig">
+    <div class="ib"><h3>1. Commandez</h3><p>Ajoutez vos paquets au panier et validez avec votre nom, votre téléphone et votre lieu de livraison.</p></div>
+    <div class="ib"><h3>2. Confirmation</h3><p>Nafi Market vous contacte pour confirmer la commande, les frais et le jour de livraison.</p></div>
+    <div class="ib"><h3>3. Livraison</h3><p>Livraison partout en Côte d'Ivoire. Les frais de livraison ou d'expédition sont à la charge du client, selon la ville.</p></div>
+  </div>
+</div></section>
+
+<section id="apropos"><div class="wrap">
+  <div class="sec-head"><div><h2>À propos de Nafi Market</h2></div></div>
+  <p style="max-width:680px;font-size:17px;color:var(--muted)">Nafi Market est une boutique en ligne ivoirienne de cafés et de cappuccinos. Nous proposons des marques appréciées, Good Day, Tora Bika, Golden, Delizio Caffino, Topcafé et Tendé, avec des prix par lot pour se faire plaisir sans se ruiner. Notre promesse : la qualité du café à petit prix.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sec-head"><div><h2>Questions fréquentes</h2></div></div>
+  <details><summary>Combien coûte la livraison ?</summary><p>Les frais dépendent de votre ville et de votre quartier. Ils vous sont annoncés au moment de la confirmation, avant la livraison.</p></details>
+  <details><summary>Comment payer ?</summary><p id="faqPay">Le mode de paiement vous est indiqué lors de la confirmation de votre commande. Aucun paiement n'est demandé sur ce site.</p></details>
+  <details><summary>Ma commande est-elle bien reçue ?</summary><p>Après validation, un numéro de commande s'affiche. Vous pouvez aussi l'envoyer sur WhatsApp pour aller plus vite.</p></details>
+  <details id="faqInstall"><summary>Comment installer Nafi Market sur mon téléphone ?</summary><p><b>Android :</b> touchez le bouton « Installer » en haut du site, ou ouvrez le menu ⋮ de Chrome puis « Installer l'application » / « Ajouter à l'écran d'accueil ».<br><b>iPhone :</b> dans Safari, touchez le bouton Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».<br>L'icône Nafi Market apparaît alors avec vos applications.</p></details>
+  <details><summary>Vendez-vous en gros ?</summary><p>Oui, contactez-nous sur WhatsApp pour les prix au carton.</p></details>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <img src="img/logo.png" alt="Nafi Market" width="110" height="110" style="background:#fff;border-radius:50%;padding:4px">
+  <p style="font-size:18px;margin:14px 0">La qualité du café à petit prix.</p>
+  <p><a class="wa" id="waFoot" href="https://wa.me/2250508476253" target="_blank" rel="noopener">WhatsApp : <span id="telLink">05 08 47 62 53</span></a></p>
+  <div class="fcols">
+    <div><h4>Navigation</h4><a href="#accueil">Accueil</a><a href="#boutique">Produits</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></div>
+    <div><h4>Informations</h4><a href="#livraison">Livraison</a><a href="#faq">Questions fréquentes</a><a href="#" data-orders>Mes commandes</a><a href="#" data-fav>Mes favoris</a><a href="#faqInstall" data-installlink>Installer l'application</a></div>
+  </div>
+  <p class="copy">© <span id="yr"></span> Nafi Market · Côte d'Ivoire. Tous droits réservés.</p>
+</div></footer>
+<nav class="bnav" aria-label="Navigation rapide"><a href="#accueil"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span>Accueil</span></a><button type="button" data-search><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Recherche</span></button><button type="button" data-fav><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span>Favoris</span></button><button type="button" id="bnavCart"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Panier</span><b id="bnavCount">0</b></button></nav>
+<dialog id="listDlg"><button class="x" type="button" data-close aria-label="Fermer">×</button><div style="padding:22px"><h2 id="listTitle" style="font-size:24px;margin-bottom:12px"></h2><div id="listBody"></div></div></dialog>
+<button class="ask" id="askBtn" type="button">💬 Une question ?</button>
+<section class="chat" id="chat" aria-label="Assistant Nafi Market" style="padding:0">
+  <header><img src="img/logo.png" alt=""><div><b>Assistant Nafi Market</b><small>Réponses automatiques</small></div><button type="button" id="chatClose" aria-label="Fermer">×</button></header>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="qs" id="qs"></div>
+  <form id="chatForm"><label class="sr" for="chatIn">Votre question</label><input id="chatIn" maxlength="300" placeholder="Écrivez votre question…" autocomplete="off"><button type="submit">Envoyer</button></form>
+  <p class="foot">Assistant automatique : il peut se tromper. Pour une réclamation ou une question précise, <a id="waFloat" href="https://wa.me/2250508476253" target="_blank" rel="noopener">écrivez-nous sur WhatsApp</a>.</p>
+</section>
+
+<!-- Fiche produit -->
+<dialog id="pd"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="dlg"><img id="pdImg" alt=""><div class="in">
+  <span class="tag" id="pdTag"></span><h2 id="pdName"></h2><p id="pdDesc" style="margin:0;color:var(--muted)"></p><p id="pdFmt" style="margin:0;font-size:14px"></p>
+  <label class="f" id="pdFlavWrap">Saveur<select id="pdFlav"></select></label>
+  <div class="opts" id="pdOpts"></div>
+  <button class="btn btn-mag" type="button" id="pdAdd">Ajouter au panier</button>
+</div></div></dialog>
+
+<!-- Panier et commande -->
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Panier" aria-hidden="true">
+  <header><h2 style="font-size:24px">Votre panier</h2><button class="x" style="position:static" type="button" id="closeCart" aria-label="Fermer">×</button></header>
+  <div class="body">
+    <div id="cartLines"></div>
+    <p id="cartEmpty" class="note">Votre panier est vide. Ajoutez un produit depuis la boutique.</p>
+    <div id="cartTot" class="tot"><span>Total produits</span><span id="total">0 FCFA</span></div>
+    <p class="note">Frais de livraison ou d'expédition à la charge du client, selon votre ville. Ils vous seront confirmés.</p>
+    <form id="form" novalidate>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <label class="f">Nom et prénom *<input id="nom" maxlength="80" autocomplete="name" required></label>
+        <label class="f">Téléphone *<input id="tel" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="07 00 00 00 00" required></label>
+        <label class="f">Ville et quartier de livraison *<input id="lieu" maxlength="120" required placeholder="Ex. : Abidjan, Cocody Angré"></label>
+        <fieldset id="payBox" hidden style="border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:0"><legend style="font-weight:500;padding:0 6px">Moyen de paiement *</legend><div id="payList" style="display:flex;flex-direction:column;gap:8px"></div></fieldset>
+        <label class="f">Précision (facultatif)<textarea id="prec" maxlength="300" rows="2"></textarea></label>
+        <p class="err" id="ferr" role="alert"></p>
+        <button class="btn btn-mag" type="submit" id="send">Valider ma commande</button>
+      </div>
+    </form>
+    <div id="done" hidden></div>
+  </div>
+</aside>
+
+<script>
+/* ===== Réglages : base de données Firebase de Nafi Market (lecture du catalogue, dépôt des commandes) ===== */
+const FB={projectId:"nafi-market",apiKey:"AIzaSyCVf7kubZAEv5z6wNIkPiLKV_CT_gPpYKo",uid:"h9Ji5LO52ghPE282dLldt7H0uHH3"};
+let PHONE="2250508476253";
+let PAY=[]; /* moyens de paiement, réglés par la propriétaire dans le logiciel (nom, numéro, consigne) */
+
+/* Textes et photos du site, rangés par identifiant de produit du logiciel.
+   Prix et lots ci-dessous = secours si la base est injoignable ; sinon ce sont ceux du logiciel qui s'affichent. */
+const LOCAL={
+ mxeruiem96uiv:{nom:"Good Day Cappuccino",type:"Cappuccinos",marque:"Good Day",tag:"20 sachets",desc:"Le cappuccino Good Day à l'italienne, mousseux et saupoudré de cacao.",prix:3500,lots:[{qte:3,prix:10000}]},
+ mxeruiemb8i22:{nom:"Tora Bika Cappuccino",type:"Cappuccinos",marque:"Tora Bika",tag:"Avec sucre · 20 sachets",desc:"Cappuccino extra crémeux avec granules de café fin.",prix:3500,lots:[{qte:3,prix:10000}]},
+ mxeruiem30ss8:{nom:"Tora Bika Cappuccino Sans Sucre",type:"Cappuccinos",marque:"Tora Bika",tag:"Sans sucre ajouté · 20 sachets",desc:"Onctueux et gourmand, le plaisir du cappuccino sans sucre ajouté.",prix:4000,lots:[{qte:3,prix:11000}]},
+ mxeruiemw3rc8:{nom:"Golden Cappuccino",type:"Cappuccinos",marque:"Golden",tag:"20 sachets de 25 g",desc:"Mousse onctueuse et granules de chocolat.",prix:3500,lots:[{qte:3,prix:10000}]},
+ mxeruiemwa87d:{nom:"Tendé Cappuccino",type:"Cappuccinos",marque:"Tendé",tag:"20 sachets",desc:"Une pause gourmande à tout moment.",prix:3500,lots:[{qte:3,prix:10000}]},
+ mxeruiem6gbej:{nom:"Delizio Caffino Cappuccino",type:"Cappuccinos",marque:"Delizio Caffino",tag:"8 sachets · 4 saveurs",desc:"Cappuccino à l'italienne au vrai café et vrai lait.",saveurs:["Classique","Noisette (Hazelnut)","Mocha (Chocolat)","Sans sucre"],prix:2500,lots:[{qte:3,prix:6000}]},
+ mxeruiempzdvo:{nom:"Topcafé Cappuccino",type:"Cappuccinos",marque:"Topcafé",tag:"30 sachets de 25 g",desc:"Mélange cappuccino 3 en 1, prêt en quelques secondes.",prix:3500,lots:[]},
+ mxeruiem5d4hz:{nom:"Tora Moka",type:"Saveurs gourmandes",marque:"Tora Bika",tag:"Café, lait et chocolat",desc:"Un délicieux mélange de café, de lait et de chocolat.",prix:3500,lots:[{qte:3,prix:10000}]},
+ mxeruiemyau7i:{nom:"Tora Bika Macchiato",type:"Saveurs gourmandes",marque:"Tora Bika",tag:"Espresso et lait",desc:"L'alliance de l'espresso et du lait, avec topping parfumé.",prix:3500,lots:[{qte:3,prix:10000}]},
+ mxeruieo2ql6b:{nom:"Good Day Saveurs 3 en 1",type:"Saveurs gourmandes",marque:"Good Day",tag:"35 sachets",desc:"Good Day 3 en 1 en trois saveurs. Format 30 + 5 sachets offerts.",saveurs:["Original","Noisette (Hazelnut)","Mocaccino"],prix:4000,lots:[{qte:3,prix:11000}]},
+ mxeruiem9qufq:{nom:"Tora Bika Gingembre & Lait",type:"Saveurs gourmandes",marque:"Tora Bika",tag:"Café au gingembre",desc:"Café, gingembre et lait : chaleureux et revigorant.",prix:3500,lots:[{qte:3,prix:10000}]},
+ mxeruiembs5wf:{nom:"Tora Bika Premium 3 en 1",type:"Cafés crémeux 3 en 1",marque:"Tora Bika",tag:"Café, crème et sucre",desc:"Riche, crémeux et économique.",prix:3500,lots:[{qte:3,prix:10000}]},
+ mxeruiem4hjnk:{nom:"Tora Bika 3 en 1",type:"Cafés crémeux 3 en 1",marque:"Tora Bika",tag:"Café, sucre et crémier",desc:"Riche, parfumé et sans amertume.",prix:3500,lots:[{qte:3,prix:10000}]},
+ mxeruiemgxy7d:{nom:"Good Day White Coffee",type:"Cafés crémeux 3 en 1",marque:"Good Day",tag:"Paquet de 250 g",desc:"Café blanc crémeux, doux et rapide à préparer.",prix:5000,lots:[]},
+ mxeruiemc9e2e:{nom:"Topcafé Café Crémeux 3 en 1",type:"Cafés crémeux 3 en 1",marque:"Topcafé",tag:"30 sachets de 27 g",desc:"Café au lait riche et onctueux.",prix:3500,lots:[]},
+ mxeruielhwsfj:{nom:"Good Day Pure Black",type:"Cafés noirs",marque:"Good Day",tag:"Sans sucre",desc:"100 % café pur, arôme intense, sans sucre.",prix:3500,lots:[{qte:2,prix:6500}]}
+};
+const ORDER=Object.keys(LOCAL);
+let CATALOG=ORDER.map((id,i)=>({id,...LOCAL[id],dispo:true,ordre:i,img:"img/"+id+".jpg"}));
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Math.round(n).toLocaleString("fr-FR").replace(/[\s  ]/g," ")+" FCFA";
+const byId=id=>CATALOG.find(p=>p.id===id);
+const optsOf=p=>[{k:"1",qte:1,prix:p.prix,l:"1 paquet"}].concat((p.lots||[]).filter(l=>l&&l.qte>1&&l.prix>0).map(l=>({k:String(l.qte),qte:l.qte,prix:l.prix,l:"lot de "+l.qte+" paquets"})));
+
+/* ===== Lecture du catalogue publié par le logiciel ===== */
+function fromFs(v){if(!v)return null;if("stringValue"in v)return v.stringValue;if("integerValue"in v)return Number(v.integerValue);if("doubleValue"in v)return v.doubleValue;if("booleanValue"in v)return v.booleanValue;if("nullValue"in v)return null;if("arrayValue"in v)return(v.arrayValue.values||[]).map(fromFs);if("mapValue"in v){const o={};for(const[k,x]of Object.entries(v.mapValue.fields||{}))o[k]=fromFs(x);return o}if("timestampValue"in v)return v.timestampValue;return null}
+function toFs(v){if(v===null||v===undefined)return{nullValue:null};if(typeof v==="string")return{stringValue:v};if(typeof v==="boolean")return{booleanValue:v};if(typeof v==="number")return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};if(Array.isArray(v))return{arrayValue:{values:v.map(toFs)}};const f={};for(const[k,x]of Object.entries(v))f[k]=toFs(x);return{mapValue:{fields:f}}}
+const DOCS=`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
+async function loadCatalog(){
+ try{
+  const r=await fetch(`${DOCS}/boutiques/${FB.uid}/public/catalogue?key=${FB.apiKey}`,{cache:"no-store"});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const d=fromFs({mapValue:{fields:(await r.json()).fields||{}}});
+  if(!Array.isArray(d.produits)||!d.produits.length)throw new Error("catalogue vide");
+  if(Array.isArray(d.paiements))PAY=d.paiements.filter(x=>x&&typeof x.nom==="string"&&x.nom.trim()&&typeof x.numero==="string"&&x.numero.trim()).map(x=>({nom:x.nom.trim().slice(0,40),numero:x.numero.trim().slice(0,30),consigne:typeof x.consigne==="string"?x.consigne.slice(0,200):""}));
+  if(typeof d.whatsapp==="string"&&/^\d{8,15}$/.test(d.whatsapp))PHONE=d.whatsapp;
+  CATALOG=d.produits.filter(p=>p&&p.id&&p.dispo!==false&&Number(p.prix)>0).map((p,i)=>{const L=LOCAL[p.id]||{};
+    const str=(v,m)=>typeof v==="string"&&v.trim()?v.trim().slice(0,m):"";
+    const sv=Array.isArray(p.saveurs)?p.saveurs.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().slice(0,40)):null;
+    return{id:p.id,nom:str(p.nom,80)||L.nom,type:str(p.type,40)||L.type||"Autres produits",marque:str(p.categorie,40)||L.marque||"",tag:str(p.presentation,80)||L.tag||str(p.format,80),desc:str(p.description,400)||L.desc||"",
+      saveurs:sv?(sv.length?sv:undefined):L.saveurs,photoMaj:Number(p.photoMaj)||0,
+      prix:Number(p.prix),lots:Array.isArray(p.lots)?p.lots.map(l=>({qte:Number(l.qte),prix:Number(l.prix)})):[],dispo:true,ordre:p.ordre??(100+i),img:LOCAL[p.id]?"img/"+p.id+".jpg":"img/logo.png"}});
+  loadPhotos();
+  console.info("[Nafi] catalogue du logiciel chargé :",CATALOG.length,"produits");
+ }catch(e){console.info("[Nafi] catalogue du logiciel indisponible, catalogue intégré utilisé :",e.message)}
+ setPhone();renderPay();renderMenuCats();buildFilters();renderGrid();renderCart();
+}
+/* Photos envoyées depuis le logiciel (prioritaires sur les affiches du site) */
+async function loadPhotos(){for(const p of CATALOG.filter(x=>x.photoMaj>0)){try{
+  const r=await fetch(`${DOCS}/boutiques/${FB.uid}/public/photo_${encodeURIComponent(p.id)}?key=${FB.apiKey}`);if(!r.ok)continue;
+  const d=fromFs({mapValue:{fields:(await r.json()).fields||{}}});if(typeof d.data==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d.data)){p.img=d.data;renderGrid();renderCart()}
+ }catch(e){}}}
+function setPhone(){const local="0"+PHONE.slice(4);const pretty=local.replace(/(\d{2})(?=\d)/g,"$1 ");
+ $("#telLink").textContent=pretty;["#waHero","#waFloat","#waFoot"].forEach(s=>$(s).href="https://wa.me/"+PHONE)}
+
+/* ===== Boutique : filtres, recherche, tri ===== */
+const F={type:"Tout",marque:"Toutes",q:"",sort:"ordre"};
+function chipRow(el,values,key){el.innerHTML=values.map(v=>`<button type="button" class="chip" aria-pressed="${F[key]===v}" data-v="${esc(v)}">${esc(v)}</button>`).join("");
+ el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;F[key]=b.dataset.v;[...el.children].forEach(c=>c.setAttribute("aria-pressed",c===b));renderGrid()}}
+function buildFilters(){const types=["Tout",...new Set(CATALOG.map(p=>p.type))];const marques=["Toutes",...new Set(CATALOG.map(p=>p.marque).filter(Boolean))];
+ if(!types.includes(F.type))F.type="Tout";if(!marques.includes(F.marque))F.marque="Toutes";chipRow($("#cats"),types,"type");chipRow($("#brands"),marques,"marque")}
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function renderGrid(){
+ let L=CATALOG.filter(p=>(F.type==="Tout"||p.type===F.type)&&(F.marque==="Toutes"||p.marque===F.marque)&&(!F.q||norm(p.nom+" "+p.marque+" "+p.tag+" "+p.desc).includes(norm(F.q))));
+ const s=F.sort;L.sort((a,b)=>s==="pa"?a.prix-b.prix:s==="pd"?b.prix-a.prix:s==="nom"?a.nom.localeCompare(b.nom,"fr"):a.ordre-b.ordre);
+ $("#grid").innerHTML=L.length?L.map(p=>{const lot=optsOf(p).slice(1).map(o=>`${o.l} : ${fmt(o.prix)}`).join(" · ");
+  return`<article class="card"><button class="fav" type="button" data-favid="${esc(p.id)}" aria-pressed="${FAV.has(p.id)}" aria-label="Ajouter ${esc(p.nom)} aux favoris">${FAV.has(p.id)?"♥":"♡"}</button><button class="ph" type="button" data-open="${esc(p.id)}" aria-label="Voir ${esc(p.nom)}"><img src="${esc(p.img)}" alt="${esc(p.nom)}" loading="lazy" width="320" height="320"></button>
+  <div class="bd"><span class="tag">${esc(p.marque)}</span><h3>${esc(p.nom)}</h3><span class="price">${fmt(p.prix)} <small style="font-weight:500;color:var(--muted)">le paquet</small></span>${lot?`<span class="lot">${esc(lot)}</span>`:""}
+  <div class="act"><button class="btn btn-mag" type="button" data-open="${esc(p.id)}">Choisir</button></div></div></article>`}).join("")
+  :`<p class="empty-res">Aucun produit ne correspond. <button class="chip" type="button" id="reset">Tout afficher</button></p>`;
+ const r=$("#reset");if(r)r.onclick=()=>{F.type="Tout";F.marque="Toutes";F.q="";$("#q").value="";buildFilters();renderGrid()}}
+$("#q").addEventListener("input",e=>{F.q=e.target.value.trim();renderGrid()});
+$("#sort").addEventListener("change",e=>{F.sort=e.target.value;renderGrid()});
+$("#grid").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openProduct(b.dataset.open)});
+
+/* ===== Fiche produit ===== */
+let cur=null,sel={};
+function openProduct(id){const p=byId(id);if(!p)return;cur=p;sel={};
+ $("#pdImg").src=p.img;$("#pdImg").alt=p.nom;$("#pdTag").textContent=p.marque;$("#pdName").textContent=p.nom;$("#pdDesc").textContent=p.desc;$("#pdFmt").textContent=p.tag;
+ $("#pdFlavWrap").hidden=!p.saveurs;$("#pdFlav").innerHTML=(p.saveurs||[]).map(s=>`<option>${esc(s)}</option>`).join("");
+ $("#pdOpts").innerHTML=optsOf(p).map(o=>`<div class="opt" data-k="${o.k}"><span><b>${o.l}</b><br>${fmt(o.prix)}</span><span class="qty"><button type="button" data-d="-1" aria-label="Moins, ${o.l}">−</button><output>0</output><button type="button" data-d="1" aria-label="Plus, ${o.l}">+</button></span></div>`).join("");
+ const first=$("#pdOpts .opt");sel[first.dataset.k]=1;first.querySelector("output").textContent=1;first.classList.add("sel");
+ $("#pd").showModal()}
+$("#pdOpts").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b)return;const o=b.closest(".opt"),k=o.dataset.k;sel[k]=Math.max(0,Math.min(99,(sel[k]||0)+Number(b.dataset.d)));o.querySelector("output").textContent=sel[k];o.classList.toggle("sel",sel[k]>0)});
+$("#pdAdd").addEventListener("click",()=>{const fl=cur.saveurs?$("#pdFlav").value:"";let n=0;
+ for(const[k,q]of Object.entries(sel))if(q>0){const key=`${cur.id}|${k}|${fl}`;cart[key]=Math.min(99,(cart[key]||0)+q);n+=q}
+ if(!n)return;saveCart();$("#pd").close();openCart()});
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("#pd").addEventListener("click",e=>{if(e.target===$("#pd"))$("#pd").close()});
+
+/* ===== Panier ===== */
+FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem("nafi.fav")||"[]"))}catch(e){}
+let cart={};try{cart=JSON.parse(localStorage.getItem("nafi.cart")||"{}")||{}}catch(e){cart={}}
+function saveCart(){try{localStorage.setItem("nafi.cart",JSON.stringify(cart))}catch(e){}renderCart()}
+function lines(){return Object.entries(cart).map(([key,q])=>{const[id,k,fl]=key.split("|");const p=byId(id);if(!p||!(q>0))return null;const o=optsOf(p).find(x=>x.k===k);if(!o)return null;
+ return{key,id,p,o,fl,q,total:q*o.prix,nom:p.nom+(fl?" – "+fl:""),option:o.l}}).filter(Boolean)}
+function renderCart(){const L=lines();let tot=0,n=0;
+ $("#cartLines").innerHTML=L.map(x=>{tot+=x.total;n+=x.q*x.o.qte;return`<div class="line"><img src="${esc(x.p.img)}" alt=""><div><b>${esc(x.nom)}</b><br><small>${esc(x.option)} · ${fmt(x.o.prix)}</small><br><button class="rm" type="button" data-rm="${esc(x.key)}">Retirer</button></div>
+ <div class="qty"><button type="button" data-q="${esc(x.key)}" data-d="-1" aria-label="Moins">−</button><output>${x.q}</output><button type="button" data-q="${esc(x.key)}" data-d="1" aria-label="Plus">+</button></div></div>`}).join("");
+ $("#cartEmpty").hidden=L.length>0;$("#cartTot").hidden=!L.length;$("#form").hidden=!L.length;$("#total").textContent=fmt(tot);$("#cartCount").textContent=n;$("#bnavCount").textContent=n;$("#bnavCount").hidden=!n;return{L,tot}}
+$("#cartLines").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.rm){delete cart[b.dataset.rm];saveCart()}else if(b.dataset.q){const k=b.dataset.q;cart[k]=Math.max(0,Math.min(99,(cart[k]||0)+Number(b.dataset.d)));if(!cart[k])delete cart[k];saveCart()}});
+function openCart(){$("#drawer").classList.add("open");$("#veil").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#done").hidden=true}
+function closeCart(){$("#drawer").classList.remove("open");$("#veil").classList.remove("open");$("#drawer").setAttribute("aria-hidden","true")}
+$("#openCart").onclick=openCart;$("#closeCart").onclick=closeCart;$("#veil").onclick=closeCart;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart()});
+
+function renderPay(){if(PAY.length)$("#faqPay").textContent="Vous choisissez votre moyen de paiement en validant la commande ("+PAY.map(x=>x.nom).join(", ")+"). Le numéro s'affiche après la commande. Nafi Market vérifie la réception avant de préparer l'envoi.";$("#payBox").hidden=!PAY.length;$("#payList").innerHTML=PAY.map((x,i)=>`<label style="display:flex;gap:10px;align-items:center;cursor:pointer;min-height:40px"><input type="radio" name="pay" value="${i}" style="width:20px;height:20px;accent-color:var(--mag)"><b>${esc(x.nom)}</b></label>`).join("")}
+/* ===== Validation de la commande : enregistrement dans la base + WhatsApp ===== */
+function waText(L,tot,c,num){let t=`Bonjour Nafi Market, je voudrais commander${num?" (commande n° "+num+")":""} :\n`+L.map(x=>`- ${x.q} × ${x.nom} (${x.option}) = ${fmt(x.total)}`).join("\n")+`\nTotal produits : ${fmt(tot)}\nNom : ${c.nom}\nTéléphone : ${c.tel}\nLivraison : ${c.lieu}`;if(c.precision)t+=`\nPrécision : ${c.precision}`;return t}
+async function saveOrder(L,tot,c,pay){
+ const id=(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).toUpperCase();
+ const fields={client:c,lignes:L.map(x=>({id:x.id,nom:x.nom,option:x.option,qte:x.q,prixUnit:x.o.prix,total:x.total})),total:tot,statut:"nouvelle",paiement:"non payée",source:"site"};if(pay)fields.modePaiement=pay.nom;
+ const name=`projects/${FB.projectId}/databases/(default)/documents/boutiques/${FB.uid}/commandesSite/${id}`;
+ const body={writes:[{update:{name,fields:toFs(fields).mapValue.fields},currentDocument:{exists:false},updateTransforms:[{fieldPath:"creeLe",setToServerValue:"REQUEST_TIME"}]}]};
+ const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents:commit?key=${FB.apiKey}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ if(!r.ok)throw new Error("HTTP "+r.status);return id.slice(-6)}
+$("#form").addEventListener("submit",async e=>{e.preventDefault();const{L,tot}=renderCart();const err=$("#ferr");err.textContent="";
+ const c={nom:$("#nom").value.trim(),tel:$("#tel").value.trim(),lieu:$("#lieu").value.trim(),precision:$("#prec").value.trim()};
+ if(!L.length){err.textContent="Votre panier est vide.";return}
+ if(c.nom.length<2){err.textContent="Indiquez votre nom.";$("#nom").focus();return}
+ if(!/^[+\d][\d\s.-]{7,19}$/.test(c.tel)){err.textContent="Indiquez un numéro de téléphone valide.";$("#tel").focus();return}
+ if(c.lieu.length<2){err.textContent="Indiquez votre ville et votre quartier.";$("#lieu").focus();return}
+ const pr=document.querySelector('input[name="pay"]:checked');const pay=PAY.length?(pr?PAY[Number(pr.value)]:null):null;
+ if(PAY.length&&!pay){err.textContent="Choisissez un moyen de paiement.";return}
+ const b=$("#send");b.disabled=true;b.textContent="Envoi en cours…";let num=null;
+ try{num=await saveOrder(L,tot,c,pay)}catch(x){console.warn("[Nafi] commande non enregistrée :",x.message)}
+ const wa=`https://wa.me/${PHONE}?text=`+encodeURIComponent(waText(L,tot,c,num)+(pay?`\nPaiement : ${pay.nom}`:""));
+ const payHtml=pay?`<div class="note" style="margin-top:10px"><b>Paiement par ${esc(pay.nom)}</b><br>Numéro : <b>${esc(pay.numero)}</b>${pay.consigne?"<br>"+esc(pay.consigne):""}<br>Montant des produits : <b>${fmt(tot)}</b>, plus les frais de livraison qui vous seront confirmés. Votre commande est marquée payée après vérification par Nafi Market.</div>`:"";
+ $("#done").innerHTML=num?`<div class="okbox"><b>Merci ${esc(c.nom)} ! Votre commande n° ${esc(num)} est bien enregistrée.</b><br>Nafi Market vous appelle au ${esc(c.tel)} pour confirmer la livraison.</div>${payHtml}<p><a class="btn btn-gold" style="width:100%" href="${wa}" target="_blank" rel="noopener">Envoyer aussi sur WhatsApp</a></p>`
+  :`<div class="note"><b>Dernière étape :</b> envoyez votre commande sur WhatsApp pour que Nafi Market la reçoive.</div>${payHtml}<p><a class="btn btn-mag" style="width:100%" href="${wa}" target="_blank" rel="noopener">Envoyer ma commande sur WhatsApp</a></p>`;
+ $("#done").hidden=false;b.disabled=false;b.textContent="Valider ma commande";
+ if(num){try{const H=JSON.parse(localStorage.getItem("nafi.orders")||"[]");H.unshift({num,date:new Date().toLocaleDateString("fr-FR"),total:tot,mode:pay?pay.nom:"",lignes:L.map(x=>x.q+" × "+x.nom+" ("+x.option+")")});localStorage.setItem("nafi.orders",JSON.stringify(H.slice(0,30)))}catch(e){}cart={};saveCart();$("#form").reset();$("#done").hidden=false}
+ $("#done").scrollIntoView({behavior:"smooth"})});
+
+/* ===== Assistant automatique (Gemini via Firebase AI Logic, projet Firebase de Nafi Market) ===== */
+const AI={appId:"1:166288504533:web:2a40e91ecdbd7c75c5145c",models:["gemini-3.5-flash-lite","gemini-flash-lite-latest","gemini-3.5-flash","gemini-flash-latest"],hist:[],busy:false,count:0,max:20};
+function aiContext(){return{boutique:"Nafi Market, vente en ligne de cafés et cappuccinos en Côte d'Ivoire",slogan:"La qualité du café à petit prix.",whatsapp_et_telephone:$("#telLink").textContent,
+ produits:CATALOG.map(p=>({nom:p.nom,marque:p.marque,type:p.type,presentation:p.tag,description:p.desc,saveurs:p.saveurs||null,prix_1_paquet_FCFA:p.prix,offres_par_lot:optsOf(p).slice(1).map(o=>o.l+" : "+o.prix+" FCFA")})),
+ commander:"Sur ce site : toucher un produit, choisir la quantité, « Ajouter au panier », puis ouvrir le panier et valider avec nom, téléphone et lieu de livraison. Un numéro de commande s'affiche ; on peut aussi envoyer la commande sur WhatsApp. Nafi Market rappelle le client pour confirmer.",
+ livraison:"Livraison partout en Côte d'Ivoire. Les frais de livraison ou d'expédition sont à la charge du client, selon la ville et le quartier ; ils sont annoncés lors de la confirmation. Aucun délai précis n'est publié.",
+ paiement:PAY.length?{moyens_acceptes:PAY.map(x=>x.nom),fonctionnement:"Le client choisit le moyen en validant sa commande ; le numéro à utiliser s'affiche alors. Le paiement se fait par transfert, hors du site ; Nafi Market vérifie la réception puis confirme."}:"Le mode de paiement est indiqué au client lors de la confirmation de la commande.",
+ gros:"Vente en gros possible : prix au carton communiqués sur WhatsApp."}}
+const AI_SYS=`Tu es l'assistant automatique du site de Nafi Market (cafés et cappuccinos, Côte d'Ivoire). Tu réponds aux clients en français, poliment, chaleureusement et en 1 à 4 phrases courtes. Prix en FCFA.
+Règles strictes :
+- Utilise UNIQUEMENT les informations du CONTEXTE. N'invente jamais un prix, un produit, une saveur, un stock, un délai, des frais de livraison, un mode de paiement, une promotion ou une caractéristique (ingrédients, santé, origine…). Si l'information n'est pas dans le contexte, dis que tu ne sais pas et propose d'écrire à Nafi Market sur WhatsApp au numéro du contexte.
+- Tu ne prends pas de commande toi-même : explique comment commander sur le site.
+- Tu ne demandes jamais de données personnelles et tu ne promets rien (remise, remboursement, délai, livraison gratuite).
+- Réclamation, retour, remboursement, problème de livraison, négociation de prix, prix de gros, question de santé ou toute demande particulière : réponds avec empathie et oriente vers WhatsApp, car c'est la propriétaire qui traite ces demandes.
+- Ne parle que de Nafi Market et de ses produits. N'utilise pas de Markdown.`;
+function aiAdd(role,text){const d=document.createElement("div");d.className="bub "+role;d.textContent=text;$("#log").appendChild(d);d.scrollIntoView({block:"nearest"});return d}
+async function aiCall(){let last="";
+ for(const m of AI.models){try{const r=await fetch(`https://firebasevertexai.googleapis.com/v1beta/projects/${FB.projectId}/models/${m}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":FB.apiKey,"X-Firebase-AppId":AI.appId},
+   body:JSON.stringify({systemInstruction:{parts:[{text:AI_SYS+"\n\nCONTEXTE (JSON) :\n"+JSON.stringify(aiContext())}]},contents:AI.hist.slice(-8),generationConfig:{temperature:0.2,maxOutputTokens:400}})});
+  if(r.ok){const j=await r.json();const t=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(p=>p.text||"").join("").trim();if(t)return t;last="vide"}else{last=String(r.status);if(![404,429,500,503].includes(r.status))break}}catch(e){last=e.message}}
+ throw new Error(last)}
+async function aiSend(q){q=String(q||"").trim().slice(0,300);if(!q||AI.busy)return;
+ aiAdd("me",q);if(AI.count>=AI.max){aiAdd("ai","Pour continuer, écrivez-nous sur WhatsApp au "+$("#telLink").textContent+" : nous vous répondrons avec plaisir.");return}
+ AI.count++;AI.busy=true;AI.hist.push({role:"user",parts:[{text:q}]});const w=aiAdd("ai","…");
+ try{const t=await aiCall();w.textContent=t;AI.hist.push({role:"model",parts:[{text:t}]})}
+ catch(e){console.warn("[Nafi] assistant indisponible :",e.message);AI.hist.pop();w.textContent="Je ne peux pas répondre pour le moment. Écrivez-nous sur WhatsApp au "+$("#telLink").textContent+", nous vous répondrons."}
+ AI.busy=false}
+$("#askBtn").onclick=()=>{$("#chat").classList.add("open");$("#askBtn").hidden=true;if(!$("#log").children.length){aiAdd("ai","Bonjour et bienvenue chez Nafi Market ! Je réponds à vos questions sur nos cafés, nos prix et la commande. Comment puis-je vous aider ?");
+ $("#qs").innerHTML=["Quel cappuccino sans sucre ?","Quels sont les prix par lot ?","Comment commander ?","Livrez-vous à Bouaké ?"].map(x=>`<button type="button">${esc(x)}</button>`).join("")}$("#chatIn").focus()};
+$("#chatClose").onclick=()=>{$("#chat").classList.remove("open");$("#askBtn").hidden=false};
+$("#qs").onclick=e=>{const b=e.target.closest("button");if(b){$("#qs").innerHTML="";aiSend(b.textContent)}};
+$("#chatForm").onsubmit=e=>{e.preventDefault();const v=$("#chatIn").value;$("#chatIn").value="";aiSend(v)};
+
+/* ===== Installer le site comme une application (écran d'accueil) ===== */
+{let deferred=null;const ib=$("#installBtn");const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;if(!standalone)ib.hidden=false});
+ if(ios&&!standalone)ib.hidden=false;
+ ib.onclick=async()=>{if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;ib.hidden=true}else{const f=$("#faqInstall");f.open=true;f.scrollIntoView({behavior:"smooth",block:"center"})}};
+ addEventListener("appinstalled",()=>{ib.hidden=true})}
+
+/* ===== Menu, favoris, mes commandes, navigation du bas ===== */
+var FAV;
+{const menu=$("#menu"),mb=$("#menuBtn");
+ const setMenu=o=>{menu.hidden=!o;mb.setAttribute("aria-expanded",o);mb.innerHTML=o?'<span style="font-size:28px;line-height:1">×</span>':mb.dataset.icon;document.body.style.overflow=o?"hidden":"";$("#askBtn").style.visibility=o?"hidden":""};
+ mb.dataset.icon=mb.innerHTML;mb.onclick=()=>setMenu(menu.hidden);
+ menu.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+ document.querySelectorAll("[data-search]").forEach(b=>b.addEventListener("click",()=>{setMenu(false);$("#boutique").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("#q").focus(),400)}));
+ $("#bnavCart").onclick=()=>{setMenu(false);openCart()};
+ document.querySelectorAll("[data-installlink]").forEach(a=>a.addEventListener("click",()=>{const f=$("#faqInstall");if(f)f.open=true}));
+ const showList=(title,html)=>{setMenu(false);$("#listTitle").textContent=title;$("#listBody").innerHTML=html;$("#listDlg").showModal()};
+ document.querySelectorAll("[data-orders]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();let H=[];try{H=JSON.parse(localStorage.getItem("nafi.orders")||"[]")}catch(x){}
+  showList("Mes commandes",H.length?H.map(o=>`<div class="ord"><b>Commande n° ${esc(o.num)}</b> · ${esc(o.date)}<br>${o.lignes.map(esc).join("<br>")}<br><b>${fmt(o.total)}</b>${o.mode?" · "+esc(o.mode):""}<br><a href="https://wa.me/${PHONE}?text=${encodeURIComponent("Bonjour Nafi Market, où en est ma commande n° "+o.num+" ?")}" target="_blank" rel="noopener">Demander le suivi sur WhatsApp</a></div>`).join("")+'<p class="note">Commandes passées depuis cet appareil.</p>':'<p class="note">Aucune commande passée depuis cet appareil pour le moment.</p>')}));
+ document.querySelectorAll("[data-fav]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const L=CATALOG.filter(p=>FAV.has(p.id));
+  showList("Mes favoris",L.length?L.map(p=>`<div class="line" style="margin-bottom:10px"><img src="${esc(p.img)}" alt=""><div><b>${esc(p.nom)}</b><br><small>${fmt(p.prix)}</small></div><button class="btn btn-mag" style="padding:8px 14px;min-height:40px" type="button" data-openfav="${esc(p.id)}">Voir</button></div>`).join(""):'<p class="note">Touchez le cœur ♡ d\'un produit pour le retrouver ici.</p>')}));
+ $("#listBody").addEventListener("click",e=>{const b=e.target.closest("[data-openfav]");if(b){$("#listDlg").close();openProduct(b.dataset.openfav)}});
+}
+function renderFavCount(){$("#favCount").textContent=FAV.size}
+$("#grid").addEventListener("click",e=>{const b=e.target.closest("[data-favid]");if(!b)return;e.stopPropagation();const id=b.dataset.favid;FAV.has(id)?FAV.delete(id):FAV.add(id);try{localStorage.setItem("nafi.fav",JSON.stringify([...FAV]))}catch(x){}renderFavCount();renderGrid()},true);
+function renderMenuCats(){$("#menuCats").innerHTML=[...new Set(CATALOG.map(p=>p.type))].map(t=>`<a href="#boutique" data-type="${esc(t)}">${esc(t)}</a>`).join("")}
+$("#menuCats").addEventListener("click",e=>{const a=e.target.closest("[data-type]");if(a){F.type=a.dataset.type;buildFilters();renderGrid()}});
+
+$("#yr").textContent=new Date().getFullYear();renderFavCount();renderMenuCats();
+buildFilters();renderGrid();renderCart();loadCatalog();
+</script>
+</body>
+</html>
