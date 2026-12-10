@@ -8,7 +8,11 @@
 <meta name="description" content="Nafi Market : cafés et cappuccinos Good Day, Tora Bika, Golden, Delizio Caffino, Topcafé, Tendé. Commande en ligne, livraison en Côte d'Ivoire.">
 <meta name="theme-color" content="#c2185b">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nafi Market">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +48,7 @@ header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);bac
 .btn-mag{background:var(--mag);color:#fff}.btn-mag:hover{background:var(--mag-d)}
 .btn-gold{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#3a2205}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2b0f1c;color:#fff;padding:12px 18px;border-radius:12px;z-index:200;width:min(360px,90vw);text-align:center;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:17px;line-height:1.45}.steps svg{vertical-align:-4px}
 .btn-out{background:#fff;color:var(--mag);border:2px solid var(--mag)}
 .perks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;padding:0;list-style:none;color:var(--ink);font-weight:500}
 .perks li::before{content:"✦ ";color:var(--gold)}
@@ -228,7 +233,7 @@ footer a.wa{color:#3ddc84;font-weight:700;display:inline-block}
   <details><summary>Combien coûte la livraison ?</summary><p id="faqDel">Les frais dépendent de votre ville et de votre quartier. Ils vous sont annoncés au moment de la confirmation, avant la livraison.</p></details>
   <details><summary>Comment payer ?</summary><p id="faqPay">Le mode de paiement vous est indiqué lors de la confirmation de votre commande. Aucun paiement n'est demandé sur ce site.</p></details>
   <details><summary>Ma commande est-elle bien reçue ?</summary><p>Après validation, un numéro de commande s'affiche. Vous pouvez aussi l'envoyer sur WhatsApp pour aller plus vite.</p></details>
-  <details id="faqInstall"><summary>Comment installer Nafi Market sur mon téléphone ?</summary><p><b>Android :</b> touchez le bouton « Installer » en haut du site, ou ouvrez le menu ⋮ de Chrome puis « Installer l'application » / « Ajouter à l'écran d'accueil ».<br><b>iPhone :</b> dans Safari, touchez le bouton Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».<br>L'icône Nafi Market apparaît alors avec vos applications.</p></details>
+  <details id="faqInstall"><summary>Comment installer Nafi Market sur mon téléphone ?</summary><p><b>Android :</b> touchez le bouton « Installer » en haut du site, ou ouvrez le menu ⋮ de Chrome puis « Installer l'application » / « Ajouter à l'écran d'accueil ».<br><b>iPhone et iPad :</b> ouvrez le site dans Safari, touchez le bouton Partager (carré avec une flèche ; sinon d'abord « ⋯ » en bas à droite), puis « Sur l'écran d'accueil » et « Ajouter ». Depuis WhatsApp, ouvrez d'abord le lien dans Safari.<br>L'icône Nafi Market apparaît alors avec vos applications.</p></details>
   <details><summary>Vendez-vous en gros ?</summary><p>Oui, contactez-nous sur WhatsApp pour les prix au carton.</p></details>
 </div></section>
 </main>
@@ -244,6 +249,7 @@ footer a.wa{color:#3ddc84;font-weight:700;display:inline-block}
   <p class="copy">© <span id="yr"></span> Nafi Market · Côte d'Ivoire. Tous droits réservés.</p>
 </div></footer>
 <nav class="bnav" aria-label="Navigation rapide"><a href="#accueil"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span>Accueil</span></a><button type="button" data-search><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Recherche</span></button><button type="button" data-fav><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span>Favoris</span></button><button type="button" id="bnavCart"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Panier</span><b id="bnavCount">0</b></button></nav>
+<dialog id="instDlg"><button class="x" type="button" data-close aria-label="Fermer">×</button><div style="padding:22px"><h2 style="font-size:24px;margin-bottom:12px">Installer Nafi Market</h2><div id="instBody"></div></div></dialog>
 <dialog id="listDlg"><button class="x" type="button" data-close aria-label="Fermer">×</button><div style="padding:22px"><h2 id="listTitle" style="font-size:24px;margin-bottom:12px"></h2><div id="listBody"></div></div></dialog>
 <button class="ask" id="askBtn" type="button">💬 Une question ?</button>
 <section class="chat" id="chat" aria-label="Assistant Nafi Market" style="padding:0">
@@ -488,14 +494,30 @@ $("#chatClose").onclick=()=>{$("#chat").classList.remove("open");$("#askBtn").hi
 $("#qs").onclick=e=>{const b=e.target.closest("button");if(b){$("#qs").innerHTML="";aiSend(b.textContent)}};
 $("#chatForm").onsubmit=e=>{e.preventDefault();const v=$("#chatIn").value;$("#chatIn").value="";aiSend(v)};
 
-/* ===== Installer le site comme une application (écran d'accueil) ===== */
+/* ===== Installer le site comme une application (écran d'accueil), tous téléphones ===== */
+var showInstall;
 {let deferred=null;const ib=$("#installBtn");const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
- const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ const ua=navigator.userAgent;const ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const android=/android/i.test(ua);const inApp=/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua);
+ const iosOther=ios&&/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+ const share='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+ const plus='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>';
+ const link=location.origin+"/";
+ const copyBtn=`<p style="margin-top:14px"><button class="btn btn-out" type="button" id="instCopy" style="width:100%">Copier le lien du site</button></p>`;
+ function guide(){
+  if(inApp)return`<p class="note" style="margin-bottom:12px">Vous êtes dans ${/WhatsApp/i.test(ua)?"WhatsApp":"une autre application"}. L'installation n'y est pas possible.</p><ol class="steps"><li>Touchez <b>⋯</b> ou <b>⋮</b> en haut de l'écran, puis <b>« Ouvrir dans ${ios?"Safari":"Chrome"} »</b>.<br><small>Sinon, copiez le lien ci-dessous et collez-le dans ${ios?"Safari":"Chrome"}.</small></li><li>Touchez ensuite à nouveau le bouton 📲 Installer.</li></ol>`+copyBtn;
+  if(ios)return`<ol class="steps">${iosOther?`<li>Touchez le bouton Partager ${share} (en haut à droite ou en bas).<br><small>Si vous ne le trouvez pas, ouvrez ce site dans <b>Safari</b>.</small></li>`:`<li>En bas de Safari, touchez le bouton Partager ${share}.<br><small>Si vous ne le voyez pas, touchez d'abord <b>⋯</b> en bas à droite, puis <b>Partager</b>.</small></li>`}<li>Faites défiler vers le bas et touchez <b>« Sur l'écran d'accueil »</b> ${plus}.</li><li>Touchez <b>« Ajouter »</b> en haut à droite.</li><li>L'icône <b>Nafi Market</b> apparaît avec vos applications.</li></ol>`+(iosOther?copyBtn:"");
+  if(android)return`<ol class="steps"><li>Touchez le menu <b>⋮</b> en haut à droite de Chrome<br><small>(sur Samsung Internet : le menu ☰ en bas).</small></li><li>Touchez <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.</li><li>Confirmez avec <b>« Installer »</b> ou <b>« Ajouter »</b>.</li><li>L'icône <b>Nafi Market</b> apparaît avec vos applications.</li></ol>`;
+  return`<ol class="steps"><li>Dans Chrome ou Edge, cliquez sur l'icône d'installation à droite de la barre d'adresse, ou ouvrez le menu ⋮ puis <b>« Installer Nafi Market »</b>.</li><li>Sur téléphone, ouvrez ce site et touchez le bouton 📲.</li></ol>`}
+ showInstall=async()=>{if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;return}
+  $("#instBody").innerHTML=standalone?`<p>Nafi Market est déjà installé sur cet appareil.</p>`:guide();
+  const c=$("#instCopy");if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(link);c.textContent="Lien copié ✓"}catch(e){prompt("Copiez ce lien :",link)}};
+  $("#instDlg").showModal()};
  if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
- addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;if(!standalone)ib.hidden=false});
- if(ios&&!standalone)ib.hidden=false;
- ib.onclick=async()=>{if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;ib.hidden=true}else{const f=$("#faqInstall");f.open=true;f.scrollIntoView({behavior:"smooth",block:"center"})}};
- addEventListener("appinstalled",()=>{ib.hidden=true})}
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
+ if(!standalone)ib.hidden=false;
+ ib.onclick=()=>showInstall();
+ addEventListener("appinstalled",()=>{ib.hidden=true;deferred=null})}
 
 /* ===== Menu, favoris, mes commandes, navigation du bas ===== */
 var FAV;
@@ -505,7 +527,7 @@ var FAV;
  menu.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
  document.querySelectorAll("[data-search]").forEach(b=>b.addEventListener("click",()=>{setMenu(false);$("#boutique").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("#q").focus(),400)}));
  $("#bnavCart").onclick=()=>{setMenu(false);openCart()};
- document.querySelectorAll("[data-installlink]").forEach(a=>a.addEventListener("click",()=>{const f=$("#faqInstall");if(f)f.open=true}));
+ document.querySelectorAll("[data-installlink]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();setMenu(false);showInstall()}));
  const showList=(title,html)=>{setMenu(false);$("#listTitle").textContent=title;$("#listBody").innerHTML=html;$("#listDlg").showModal()};
  document.querySelectorAll("[data-orders]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();let H=[];try{H=JSON.parse(localStorage.getItem("nafi.orders")||"[]")}catch(x){}
   showList("Mes commandes",H.length?H.map(o=>`<div class="ord"><b>Commande n° ${esc(o.num)}</b> · ${esc(o.date)}<br>${o.lignes.map(esc).join("<br>")}<br><b>${fmt(o.total)}</b>${o.mode?" · "+esc(o.mode):""}<br><a href="https://wa.me/${PHONE}?text=${encodeURIComponent("Bonjour Nafi Market, où en est ma commande n° "+o.num+" ?")}" target="_blank" rel="noopener">Demander le suivi sur WhatsApp</a></div>`).join("")+'<p class="note">Commandes passées depuis cet appareil.</p>':'<p class="note">Aucune commande passée depuis cet appareil pour le moment.</p>')}));
