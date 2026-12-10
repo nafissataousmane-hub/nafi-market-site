@@ -293,22 +293,22 @@ let PAY=[]; /* moyens de paiement, réglés par la propriétaire dans le logicie
 /* Textes et photos du site, rangés par identifiant de produit du logiciel.
    Prix et lots ci-dessous = secours si la base est injoignable ; sinon ce sont ceux du logiciel qui s'affichent. */
 const LOCAL={
- mxeruiem96uiv:{nom:"Good Day Cappuccino",type:"Cappuccinos",marque:"Good Day",tag:"20 sachets",desc:"Le cappuccino Good Day à l'italienne, mousseux et saupoudré de cacao.",prix:3500,lots:[{qte:3,prix:10000}]},
- mxeruiemb8i22:{nom:"Tora Bika Cappuccino",type:"Cappuccinos",marque:"Tora Bika",tag:"Avec sucre · 20 sachets",desc:"Cappuccino extra crémeux avec granules de café fin.",prix:3500,lots:[{qte:3,prix:10000}]},
- mxeruiem30ss8:{nom:"Tora Bika Cappuccino Sans Sucre",type:"Cappuccinos",marque:"Tora Bika",tag:"Sans sucre ajouté · 20 sachets",desc:"Onctueux et gourmand, le plaisir du cappuccino sans sucre ajouté.",prix:4000,lots:[{qte:3,prix:11000}]},
- mxeruiemw3rc8:{nom:"Golden Cappuccino",type:"Cappuccinos",marque:"Golden",tag:"20 sachets de 25 g",desc:"Mousse onctueuse et granules de chocolat.",prix:3500,lots:[{qte:3,prix:10000}]},
- mxeruiemwa87d:{nom:"Tendé Cappuccino",type:"Cappuccinos",marque:"Tendé",tag:"20 sachets",desc:"Une pause gourmande à tout moment.",prix:3500,lots:[{qte:3,prix:10000}]},
- mxeruiem6gbej:{nom:"Delizio Caffino Cappuccino",type:"Cappuccinos",marque:"Delizio Caffino",tag:"8 sachets · 4 saveurs",desc:"Cappuccino à l'italienne au vrai café et vrai lait.",saveurs:["Classique","Noisette (Hazelnut)","Mocha (Chocolat)","Sans sucre"],prix:2500,lots:[{qte:3,prix:6000}]},
- mxeruiempzdvo:{nom:"Topcafé Cappuccino",type:"Cappuccinos",marque:"Topcafé",tag:"30 sachets de 25 g",desc:"Mélange cappuccino 3 en 1, prêt en quelques secondes.",prix:3500,lots:[]},
+ mxeruiem96uiv:{contenu:"20 sachets",nom:"Good Day Cappuccino",type:"Cappuccinos",marque:"Good Day",tag:"20 sachets",desc:"Le cappuccino Good Day à l'italienne, mousseux et saupoudré de cacao.",prix:3500,lots:[{qte:3,prix:10000}]},
+ mxeruiemb8i22:{contenu:"20 sachets",nom:"Tora Bika Cappuccino",type:"Cappuccinos",marque:"Tora Bika",tag:"Avec sucre · 20 sachets",desc:"Cappuccino extra crémeux avec granules de café fin.",prix:3500,lots:[{qte:3,prix:10000}]},
+ mxeruiem30ss8:{contenu:"20 sachets",nom:"Tora Bika Cappuccino Sans Sucre",type:"Cappuccinos",marque:"Tora Bika",tag:"Sans sucre ajouté · 20 sachets",desc:"Onctueux et gourmand, le plaisir du cappuccino sans sucre ajouté.",prix:4000,lots:[{qte:3,prix:11000}]},
+ mxeruiemw3rc8:{contenu:"20 sachets de 25 g",nom:"Golden Cappuccino",type:"Cappuccinos",marque:"Golden",tag:"20 sachets de 25 g",desc:"Mousse onctueuse et granules de chocolat.",prix:3500,lots:[{qte:3,prix:10000}]},
+ mxeruiemwa87d:{contenu:"20 sachets",nom:"Tendé Cappuccino",type:"Cappuccinos",marque:"Tendé",tag:"20 sachets",desc:"Une pause gourmande à tout moment.",prix:3500,lots:[{qte:3,prix:10000}]},
+ mxeruiem6gbej:{contenu:"8 sachets",nom:"Delizio Caffino Cappuccino",type:"Cappuccinos",marque:"Delizio Caffino",tag:"8 sachets · 4 saveurs",desc:"Cappuccino à l'italienne au vrai café et vrai lait.",saveurs:["Classique","Noisette (Hazelnut)","Mocha (Chocolat)","Sans sucre"],prix:2500,lots:[{qte:3,prix:6000}]},
+ mxeruiempzdvo:{contenu:"30 sachets de 25 g",nom:"Topcafé Cappuccino",type:"Cappuccinos",marque:"Topcafé",tag:"30 sachets de 25 g",desc:"Mélange cappuccino 3 en 1, prêt en quelques secondes.",prix:3500,lots:[]},
  mxeruiem5d4hz:{nom:"Tora Moka",type:"Saveurs gourmandes",marque:"Tora Bika",tag:"Café, lait et chocolat",desc:"Un délicieux mélange de café, de lait et de chocolat.",prix:3500,lots:[{qte:3,prix:10000}]},
  mxeruiemyau7i:{nom:"Tora Bika Macchiato",type:"Saveurs gourmandes",marque:"Tora Bika",tag:"Espresso et lait",desc:"L'alliance de l'espresso et du lait, avec topping parfumé.",prix:3500,lots:[{qte:3,prix:10000}]},
- mxeruieo2ql6b:{nom:"Good Day Saveurs 3 en 1",type:"Saveurs gourmandes",marque:"Good Day",tag:"35 sachets",desc:"Good Day 3 en 1 en trois saveurs. Format 30 + 5 sachets offerts.",saveurs:["Original","Noisette (Hazelnut)","Mocaccino"],prix:4000,lots:[{qte:3,prix:11000}]},
+ mxeruieo2ql6b:{contenu:"35 sachets",nom:"Good Day Saveurs 3 en 1",type:"Saveurs gourmandes",marque:"Good Day",tag:"35 sachets",desc:"Good Day 3 en 1 en trois saveurs. Format 30 + 5 sachets offerts.",saveurs:["Original","Noisette (Hazelnut)","Mocaccino"],prix:4000,lots:[{qte:3,prix:11000}]},
  mxeruiem9qufq:{nom:"Tora Bika Gingembre & Lait",type:"Saveurs gourmandes",marque:"Tora Bika",tag:"Café au gingembre",desc:"Café, gingembre et lait : chaleureux et revigorant.",prix:3500,lots:[{qte:3,prix:10000}]},
  mxeruiembs5wf:{nom:"Tora Bika Premium 3 en 1",type:"Cafés crémeux 3 en 1",marque:"Tora Bika",tag:"Café, crème et sucre",desc:"Riche, crémeux et économique.",prix:3500,lots:[{qte:3,prix:10000}]},
  mxeruiem4hjnk:{nom:"Tora Bika 3 en 1",type:"Cafés crémeux 3 en 1",marque:"Tora Bika",tag:"Café, sucre et crémier",desc:"Riche, parfumé et sans amertume.",prix:3500,lots:[{qte:3,prix:10000}]},
- mxeruiemgxy7d:{nom:"Good Day White Coffee",type:"Cafés crémeux 3 en 1",marque:"Good Day",tag:"Paquet de 250 g",desc:"Café blanc crémeux, doux et rapide à préparer.",prix:5000,lots:[]},
- mxeruiemc9e2e:{nom:"Topcafé Café Crémeux 3 en 1",type:"Cafés crémeux 3 en 1",marque:"Topcafé",tag:"30 sachets de 27 g",desc:"Café au lait riche et onctueux.",prix:3500,lots:[]},
- mxeruielhwsfj:{nom:"Good Day Pure Black",type:"Cafés noirs",marque:"Good Day",tag:"Sans sucre",desc:"100 % café pur, arôme intense, sans sucre.",prix:3500,lots:[{qte:2,prix:6500}]}
+ mxeruiemgxy7d:{contenu:"250 g",nom:"Good Day White Coffee",type:"Cafés crémeux 3 en 1",marque:"Good Day",tag:"Paquet de 250 g",desc:"Café blanc crémeux, doux et rapide à préparer.",prix:5000,lots:[]},
+ mxeruiemc9e2e:{contenu:"30 sachets de 27 g",nom:"Topcafé Café Crémeux 3 en 1",type:"Cafés crémeux 3 en 1",marque:"Topcafé",tag:"30 sachets de 27 g",desc:"Café au lait riche et onctueux.",prix:3500,lots:[]},
+ mxeruielhwsfj:{contenu:"40 sachets",nom:"Good Day Pure Black",type:"Cafés noirs",marque:"Good Day",tag:"Sans sucre",desc:"100 % café pur, arôme intense, sans sucre.",prix:3500,lots:[{qte:2,prix:6500}]}
 };
 const ORDER=Object.keys(LOCAL);
 let CATALOG=ORDER.map((id,i)=>({id,...LOCAL[id],dispo:true,ordre:i,img:"img/"+id+".jpg"}));
@@ -317,7 +317,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Math.round(n).toLocaleString("fr-FR").replace(/[\s  ]/g," ")+" FCFA";
 const byId=id=>CATALOG.find(p=>p.id===id);
-const optsOf=p=>[{k:"1",qte:1,prix:p.prix,l:"1 paquet"}].concat((p.lots||[]).filter(l=>l&&l.qte>1&&l.prix>0).map(l=>({k:String(l.qte),qte:l.qte,prix:l.prix,l:"lot de "+l.qte+" paquets"})));
+const pq=p=>p.contenu?"1 paquet de "+p.contenu:"1 paquet";
+const optsOf=p=>[{k:"1",qte:1,prix:p.prix,l:pq(p)}].concat((p.lots||[]).filter(l=>l&&l.qte>1&&l.prix>0).map(l=>({k:String(l.qte),qte:l.qte,prix:l.prix,l:"lot de "+l.qte+" paquets"})));
 
 /* ===== Lecture du catalogue publié par le logiciel ===== */
 function fromFs(v){if(!v)return null;if("stringValue"in v)return v.stringValue;if("integerValue"in v)return Number(v.integerValue);if("doubleValue"in v)return v.doubleValue;if("booleanValue"in v)return v.booleanValue;if("nullValue"in v)return null;if("arrayValue"in v)return(v.arrayValue.values||[]).map(fromFs);if("mapValue"in v){const o={};for(const[k,x]of Object.entries(v.mapValue.fields||{}))o[k]=fromFs(x);return o}if("timestampValue"in v)return v.timestampValue;return null}
@@ -335,7 +336,7 @@ async function loadCatalog(){
     const str=(v,m)=>typeof v==="string"&&v.trim()?v.trim().slice(0,m):"";
     const sv=Array.isArray(p.saveurs)?p.saveurs.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().slice(0,40)):null;
     return{id:p.id,nom:str(p.nom,80)||L.nom,type:str(p.type,40)||L.type||"Autres produits",marque:str(p.categorie,40)||L.marque||"",tag:str(p.presentation,80)||L.tag||str(p.format,80),desc:str(p.description,400)||L.desc||"",
-      saveurs:sv?(sv.length?sv:undefined):L.saveurs,photoMaj:Number(p.photoMaj)||0,
+      saveurs:sv?(sv.length?sv:undefined):L.saveurs,contenu:str(p.contenu,40)||L.contenu||"",photoMaj:Number(p.photoMaj)||0,
       prix:Number(p.prix),lots:Array.isArray(p.lots)?p.lots.map(l=>({qte:Number(l.qte),prix:Number(l.prix)})):[],dispo:true,ordre:p.ordre??(100+i),img:LOCAL[p.id]?"img/"+p.id+".jpg":"img/logo-hd.webp"}});
   loadPhotos();
   console.info("[Nafi] catalogue du logiciel chargé :",CATALOG.length,"produits");
@@ -362,7 +363,7 @@ function renderGrid(){
  const s=F.sort;L.sort((a,b)=>s==="pa"?a.prix-b.prix:s==="pd"?b.prix-a.prix:s==="nom"?a.nom.localeCompare(b.nom,"fr"):a.ordre-b.ordre);
  $("#grid").innerHTML=L.length?L.map(p=>{const lot=optsOf(p).slice(1).map(o=>`${o.l} : ${fmt(o.prix)}`).join(" · ");
   return`<article class="card"><button class="fav" type="button" data-favid="${esc(p.id)}" aria-pressed="${FAV.has(p.id)}" aria-label="Ajouter ${esc(p.nom)} aux favoris">${FAV.has(p.id)?"♥":"♡"}</button><button class="ph" type="button" data-open="${esc(p.id)}" aria-label="Voir ${esc(p.nom)}"><img src="${esc(p.img)}" alt="${esc(p.nom)}" loading="lazy" width="320" height="320"></button>
-  <div class="bd"><span class="tag">${esc(p.marque)}</span><h3>${esc(p.nom)}</h3><span class="price">${fmt(p.prix)} <small style="font-weight:500;color:var(--muted)">le paquet</small></span>${lot?`<span class="lot">${esc(lot)}</span>`:""}
+  <div class="bd"><span class="tag">${esc(p.marque)}</span><h3>${esc(p.nom)}</h3><span class="price">${fmt(p.prix)} <small style="font-weight:500;color:var(--muted)">le paquet${p.contenu?" de "+esc(p.contenu):""}</small></span>${lot?`<span class="lot">${esc(lot)}</span>`:""}
   <div class="act"><button class="btn btn-mag" type="button" data-open="${esc(p.id)}">Choisir</button></div></div></article>`}).join("")
   :`<p class="empty-res">Aucun produit ne correspond. <button class="chip" type="button" id="reset">Tout afficher</button></p>`;
  const r=$("#reset");if(r)r.onclick=()=>{F.type="Tout";F.marque="Toutes";F.q="";$("#q").value="";buildFilters();renderGrid()}}
