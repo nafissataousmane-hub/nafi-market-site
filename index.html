@@ -81,6 +81,8 @@ select.sort{border:2px solid var(--line);border-radius:999px;padding:12px 16px;b
 .card .act{margin-top:auto;display:flex;gap:8px}
 .card .act .btn{padding:10px 12px;min-height:44px;flex:1;font-size:14px}
 .off{opacity:.55}.off .act .btn{pointer-events:none}
+.out-badge{position:absolute;left:10px;top:10px;background:#3a1626;color:#fff;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;z-index:2}.card.out .ph img{opacity:.45;filter:grayscale(.6)}.card{position:relative}
+.btn:disabled{background:#d9cfd3!important;color:#5a4a50!important;cursor:not-allowed;box-shadow:none}
 .badge-off{display:inline-block;background:#eee;color:#555;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700}
 .empty-res{padding:30px;text-align:center;color:var(--muted)}
 /* Fenêtres */
@@ -352,10 +354,11 @@ async function loadCatalog(){
     const sv=Array.isArray(p.saveurs)?p.saveurs.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().slice(0,40)):null;
     return{id:p.id,nom:str(p.nom,80)||L.nom,type:str(p.type,40)||L.type||"Autres produits",marque:str(p.categorie,40)||L.marque||"",tag:str(p.presentation,80)||L.tag||str(p.format,80),desc:str(p.description,400)||L.desc||"",
       saveurs:sv?(sv.length?sv:undefined):L.saveurs,contenu:str(p.contenu,40)||L.contenu||"",photoMaj:Number(p.photoMaj)||0,
-      prix:Number(p.prix),lots:Array.isArray(p.lots)?p.lots.map(l=>({qte:Number(l.qte),prix:Number(l.prix)})):[],dispo:true,ordre:p.ordre??(100+i),img:LOCAL[p.id]?"img/"+p.id+".jpg":"img/logo-hd.webp"}});
+      rupture:p.rupture===true,prix:Number(p.prix),lots:Array.isArray(p.lots)?p.lots.map(l=>({qte:Number(l.qte),prix:Number(l.prix)})):[],dispo:true,ordre:p.ordre??(100+i),img:LOCAL[p.id]?"img/"+p.id+".jpg":"img/logo-hd.webp"}});
   loadPhotos();
   console.info("[Nafi] catalogue du logiciel chargé :",CATALOG.length,"produits");
  }catch(e){console.info("[Nafi] catalogue du logiciel indisponible, catalogue intégré utilisé :",e.message)}
+ {const gone=new Set();for(const k of Object.keys(cart)){const p=byId(k.split("|")[0]);if(p&&p.rupture){gone.add(p.nom);delete cart[k]}}if(gone.size){saveCart();setTimeout(()=>toast("En rupture de stock, retiré de votre panier : "+[...gone].join(", ")),800)}}
  setPhone();renderPay();renderDel();renderMenuCats();buildFilters();renderGrid();renderCart();
 }
 /* Photos envoyées depuis le logiciel (prioritaires sur les affiches du site) */
@@ -377,9 +380,9 @@ function renderGrid(){
  let L=CATALOG.filter(p=>(F.type==="Tout"||p.type===F.type)&&(F.marque==="Toutes"||p.marque===F.marque)&&(!F.q||norm(p.nom+" "+p.marque+" "+p.tag+" "+p.desc).includes(norm(F.q))));
  const s=F.sort;L.sort((a,b)=>s==="pa"?a.prix-b.prix:s==="pd"?b.prix-a.prix:s==="nom"?a.nom.localeCompare(b.nom,"fr"):a.ordre-b.ordre);
  $("#grid").innerHTML=L.length?L.map(p=>{const lot=optsOf(p).slice(1).map(o=>`${o.l} : ${fmt(o.prix)}`).join(" · ");
-  return`<article class="card"><button class="fav" type="button" data-favid="${esc(p.id)}" aria-pressed="${FAV.has(p.id)}" aria-label="Ajouter ${esc(p.nom)} aux favoris">${FAV.has(p.id)?"♥":"♡"}</button><button class="ph" type="button" data-open="${esc(p.id)}" aria-label="Voir ${esc(p.nom)}"><img src="${esc(p.img)}" alt="${esc(p.nom)}" loading="lazy" width="320" height="320"></button>
+  return`<article class="card${p.rupture?" out":""}">${p.rupture?'<span class="out-badge">Rupture de stock</span>':""}<button class="fav" type="button" data-favid="${esc(p.id)}" aria-pressed="${FAV.has(p.id)}" aria-label="Ajouter ${esc(p.nom)} aux favoris">${FAV.has(p.id)?"♥":"♡"}</button><button class="ph" type="button" data-open="${esc(p.id)}" aria-label="Voir ${esc(p.nom)}"><img src="${esc(p.img)}" alt="${esc(p.nom)}" loading="lazy" width="320" height="320"></button>
   <div class="bd"><span class="tag">${esc(p.marque)}</span><h3>${esc(p.nom)}</h3><span class="price">${fmt(p.prix)} <small style="font-weight:500;color:var(--muted)">le paquet${p.contenu?" de "+esc(p.contenu):""}</small></span>${lot?`<span class="lot">${esc(lot)}</span>`:""}
-  <div class="act"><button class="btn btn-mag" type="button" data-open="${esc(p.id)}">Choisir</button></div></div></article>`}).join("")
+  <div class="act"><button class="btn btn-mag" type="button" data-open="${esc(p.id)}"${p.rupture?" disabled":""}>${p.rupture?"Rupture de stock":"Choisir"}</button></div></div></article>`}).join("")
   :`<p class="empty-res">Aucun produit ne correspond. <button class="chip" type="button" id="reset">Tout afficher</button></p>`;
  const r=$("#reset");if(r)r.onclick=()=>{F.type="Tout";F.marque="Toutes";F.q="";$("#q").value="";buildFilters();renderGrid()}}
 $("#q").addEventListener("input",e=>{F.q=e.target.value.trim();renderGrid()});
@@ -392,10 +395,11 @@ function openProduct(id){const p=byId(id);if(!p)return;cur=p;sel={};
  $("#pdImg").src=p.img;$("#pdImg").alt=p.nom;$("#pdTag").textContent=p.marque;$("#pdName").textContent=p.nom;$("#pdDesc").textContent=p.desc;$("#pdFmt").textContent=p.tag;
  $("#pdFlavWrap").hidden=!p.saveurs;$("#pdFlav").innerHTML=(p.saveurs||[]).map(s=>`<option>${esc(s)}</option>`).join("");
  $("#pdOpts").innerHTML=optsOf(p).map(o=>`<div class="opt" data-k="${o.k}"><span><b>${o.l}</b><br>${fmt(o.prix)}</span><span class="qty"><button type="button" data-d="-1" aria-label="Moins, ${o.l}">−</button><output>0</output><button type="button" data-d="1" aria-label="Plus, ${o.l}">+</button></span></div>`).join("");
- const first=$("#pdOpts .opt");sel[first.dataset.k]=1;first.querySelector("output").textContent=1;first.classList.add("sel");
+ const first=$("#pdOpts .opt");if(!p.rupture){sel[first.dataset.k]=1;first.querySelector("output").textContent=1;first.classList.add("sel")}
+ $("#pdOpts").style.opacity=p.rupture?".45":"";$("#pdOpts").style.pointerEvents=p.rupture?"none":"";$("#pdAdd").disabled=!!p.rupture;$("#pdAdd").textContent=p.rupture?"Rupture de stock":"Ajouter au panier";
  $("#pd").showModal()}
 $("#pdOpts").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b)return;const o=b.closest(".opt"),k=o.dataset.k;sel[k]=Math.max(0,Math.min(99,(sel[k]||0)+Number(b.dataset.d)));o.querySelector("output").textContent=sel[k];o.classList.toggle("sel",sel[k]>0)});
-$("#pdAdd").addEventListener("click",()=>{const fl=cur.saveurs?$("#pdFlav").value:"";let n=0;
+$("#pdAdd").addEventListener("click",()=>{if(cur.rupture)return;const fl=cur.saveurs?$("#pdFlav").value:"";let n=0;
  for(const[k,q]of Object.entries(sel))if(q>0){const key=`${cur.id}|${k}|${fl}`;cart[key]=Math.min(99,(cart[key]||0)+q);n+=q}
  if(!n)return;saveCart();$("#pd").close();openCart()});
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
@@ -405,7 +409,7 @@ $("#pd").addEventListener("click",e=>{if(e.target===$("#pd"))$("#pd").close()});
 FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem("nafi.fav")||"[]"))}catch(e){}
 let cart={};try{cart=JSON.parse(localStorage.getItem("nafi.cart")||"{}")||{}}catch(e){cart={}}
 function saveCart(){try{localStorage.setItem("nafi.cart",JSON.stringify(cart))}catch(e){}renderCart()}
-function lines(){return Object.entries(cart).map(([key,q])=>{const[id,k,fl]=key.split("|");const p=byId(id);if(!p||!(q>0))return null;const o=optsOf(p).find(x=>x.k===k);if(!o)return null;
+function lines(){return Object.entries(cart).map(([key,q])=>{const[id,k,fl]=key.split("|");const p=byId(id);if(!p||!(q>0)||p.rupture)return null;const o=optsOf(p).find(x=>x.k===k);if(!o)return null;
  return{key,id,p,o,fl,q,total:q*o.prix,nom:p.nom+(fl?" – "+fl:""),option:o.l}}).filter(Boolean)}
 function renderCart(){const L=lines();let tot=0,n=0;
  $("#cartLines").innerHTML=L.map(x=>{tot+=x.total;n+=x.q*x.o.qte;return`<div class="line"><img src="${esc(x.p.img)}" alt=""><div><b>${esc(x.nom)}</b><br><small>${esc(x.option)} · ${fmt(x.o.prix)}</small><br><button class="rm" type="button" data-rm="${esc(x.key)}">Retirer</button></div>
@@ -464,7 +468,7 @@ $("#form").addEventListener("submit",async e=>{e.preventDefault();const{L,tot}=r
 /* ===== Assistant automatique (Gemini via Firebase AI Logic, projet Firebase de Nafi Market) ===== */
 const AI={appId:"1:166288504533:web:2a40e91ecdbd7c75c5145c",models:["gemini-3.5-flash-lite","gemini-flash-lite-latest","gemini-3.5-flash","gemini-flash-latest"],hist:[],busy:false,count:0,max:20};
 function aiContext(){return{boutique:"Nafi Market, vente en ligne de cafés et cappuccinos en Côte d'Ivoire",slogan:"La qualité du café à petit prix.",whatsapp_et_telephone:$("#telLink").textContent,
- produits:CATALOG.map(p=>({nom:p.nom,marque:p.marque,type:p.type,presentation:p.tag,description:p.desc,saveurs:p.saveurs||null,prix_1_paquet_FCFA:p.prix,offres_par_lot:optsOf(p).slice(1).map(o=>o.l+" : "+o.prix+" FCFA")})),
+ produits:CATALOG.map(p=>({nom:p.nom,en_rupture_de_stock:!!p.rupture,marque:p.marque,type:p.type,presentation:p.tag,description:p.desc,saveurs:p.saveurs||null,prix_1_paquet_FCFA:p.prix,offres_par_lot:optsOf(p).slice(1).map(o=>o.l+" : "+o.prix+" FCFA")})),
  commander:"Sur ce site : toucher un produit, choisir la quantité, « Ajouter au panier », puis ouvrir le panier et valider avec nom, téléphone et lieu de livraison. Un numéro de commande s'affiche ; on peut aussi envoyer la commande sur WhatsApp. Nafi Market rappelle le client pour confirmer.",
  livraison:DELIV.length?{tarifs:DELIV.map(x=>({type:x.type,zone:x.zone,prix_FCFA:x.prix===null?"à confirmer":x.prix,delai:x.delai||"non précisé",communes_ou_precisions:x.consigne||""})),livraison_offerte_des_FCFA:FREE,autres_villes:"frais confirmés par Nafi Market sur WhatsApp ou par téléphone"}:"Livraison partout en Côte d'Ivoire. Les frais de livraison ou d'expédition sont à la charge du client, selon la ville et le quartier ; ils sont annoncés lors de la confirmation. Aucun délai précis n'est publié.",
  paiement:PAY.length?{moyens_acceptes:PAY.map(x=>x.nom),fonctionnement:"Le client choisit le moyen en validant sa commande ; le numéro à utiliser s'affiche alors. Le paiement se fait par transfert, hors du site ; Nafi Market vérifie la réception puis confirme."}:"Le mode de paiement est indiqué au client lors de la confirmation de la commande.",
