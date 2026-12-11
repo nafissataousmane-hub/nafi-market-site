@@ -286,7 +286,7 @@ footer a.wa{color:#3ddc84;font-weight:700;display:inline-block}
         <label class="f">Téléphone *<input id="tel" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="07 00 00 00 00" required></label>
         <label class="f">Ville et quartier de livraison *<input id="lieu" maxlength="120" required placeholder="Ex. : Abidjan, Cocody Angré"></label>
         <fieldset id="delBox" hidden style="border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:0"><legend style="font-weight:500;padding:0 6px">Livraison ou expédition *</legend><div id="delList" style="display:flex;flex-direction:column;gap:8px"></div></fieldset>
-        <fieldset id="payBox" hidden style="border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:0"><legend style="font-weight:500;padding:0 6px">Moyen de paiement *</legend><div id="payList" style="display:flex;flex-direction:column;gap:8px"></div></fieldset>
+        <fieldset id="payBox" hidden style="border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:0"><legend style="font-weight:500;padding:0 6px">Moyen de paiement *</legend><div id="payList" style="display:flex;flex-direction:column;gap:8px"></div><div id="payInfo" hidden style="margin-top:10px"><div class="note" id="payAmt" style="margin:0 0 10px"></div><label class="f"><span>Numéro de transaction <span id="payRefName"></span> (après avoir payé, facultatif)</span><input id="payRef" maxlength="40" autocomplete="off" placeholder="Ex. : le code reçu par SMS"></label></div><p style="margin:10px 0 0;font-size:14px;font-weight:600;color:#7a1f45">Une fois payée, la commande ne peut plus être annulée par le client.</p></fieldset>
         <label class="f">Précision (facultatif)<textarea id="prec" maxlength="300" rows="2"></textarea></label>
         <p class="err" id="ferr" role="alert"></p>
         <button class="btn btn-mag" type="submit" id="send">Commander maintenant</button>
@@ -414,7 +414,7 @@ function lines(){return Object.entries(cart).map(([key,q])=>{const[id,k,fl]=key.
 function renderCart(){const L=lines();let tot=0,n=0;
  $("#cartLines").innerHTML=L.map(x=>{tot+=x.total;n+=x.q*x.o.qte;return`<div class="line"><img src="${esc(x.p.img)}" alt=""><div><b>${esc(x.nom)}</b><br><small>${esc(x.option)} · ${fmt(x.o.prix)}</small><br><button class="rm" type="button" data-rm="${esc(x.key)}">Retirer</button></div>
  <div class="qty"><button type="button" data-q="${esc(x.key)}" data-d="-1" aria-label="Moins">−</button><output>${x.q}</output><button type="button" data-q="${esc(x.key)}" data-d="1" aria-label="Plus">+</button></div></div>`}).join("");
- $("#cartEmpty").hidden=L.length>0;$("#delNote").hidden=!L.length;$("#cartTot").hidden=!L.length;$("#form").hidden=!L.length;$("#total").textContent=fmt(tot);{const d=delOf();$("#delTot").hidden=!(L.length&&d);if(d){const f=feeOf(d,tot);$("#delLbl").textContent=(d.type==="expedition"?"Expédition":"Livraison")+" – "+d.zone;$("#delAmt").textContent=feeTxt(d,tot);$("#grand").textContent=fmt(tot+(f||0))+(f===null?" + frais":"")}}$("#cartCount").textContent=n;$("#bnavCount").textContent=n;$("#bnavCount").hidden=!n;return{L,tot}}
+ $("#cartEmpty").hidden=L.length>0;$("#delNote").hidden=!L.length;$("#cartTot").hidden=!L.length;$("#form").hidden=!L.length;$("#total").textContent=fmt(tot);{const d=delOf();$("#delTot").hidden=!(L.length&&d);if(d){const f=feeOf(d,tot);$("#delLbl").textContent=(d.type==="expedition"?"Expédition":"Livraison")+" – "+d.zone;$("#delAmt").textContent=feeTxt(d,tot);$("#grand").textContent=fmt(tot+(f||0))+(f===null?" + frais":"")}}$("#cartCount").textContent=n;$("#bnavCount").textContent=n;$("#bnavCount").hidden=!n;if(typeof payUpd==="function"&&PAY.length)payUpd();return{L,tot}}
 $("#cartLines").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.rm){delete cart[b.dataset.rm];saveCart()}else if(b.dataset.q){const k=b.dataset.q;cart[k]=Math.max(0,Math.min(99,(cart[k]||0)+Number(b.dataset.d)));if(!cart[k])delete cart[k];saveCart()}});
 function openCart(){$("#drawer").classList.add("open");$("#veil").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#done").hidden=true}
@@ -424,6 +424,11 @@ $("#later").onclick=()=>{closeCart();toast("Votre panier est gardé sur ce tél�
 $("#openCart").onclick=openCart;$("#closeCart").onclick=closeCart;$("#veil").onclick=closeCart;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart()});
 
+function payUpd(){const pr=document.querySelector('input[name="pay"]:checked');const pay=pr?PAY[Number(pr.value)]:null;$("#payInfo").hidden=!pay;if(!pay)return;
+ const tot=lines().reduce((a,x)=>a+x.total,0);const d=DELIV.length?delOf():null;const f=d?feeOf(d,tot):null;
+ $("#payRefName").textContent=pay.nom;
+ $("#payAmt").innerHTML=`Montant total à payer par <b>${esc(pay.nom)}</b> : <b style="font-size:18px">${fmt(tot+(f||0))}</b>${d&&f!==null?` <small>(produits ${fmt(tot)} + ${d.type==="expedition"?"expédition":"livraison"} ${feeTxt(d,tot)})</small>`:` <small>(produits${d||!DELIV.length?", frais de livraison à confirmer":" ; choisissez votre zone pour ajouter la livraison"})</small>`}<br>Numéro : <b style="font-size:18px">${esc(pay.numero)}</b>${pay.consigne?"<br>"+esc(pay.consigne):""}`}
+$("#payList").addEventListener("change",payUpd);
 function renderPay(){if(PAY.length)$("#faqPay").textContent="Vous choisissez votre moyen de paiement en validant la commande ("+PAY.map(x=>x.nom).join(", ")+"). Le numéro s'affiche après la commande. Nafi Market vérifie la réception avant de préparer l'envoi.";$("#payBox").hidden=!PAY.length;$("#payList").innerHTML=PAY.map((x,i)=>`<label style="display:flex;gap:10px;align-items:center;cursor:pointer;min-height:40px"><input type="radio" name="pay" value="${i}" style="width:20px;height:20px;accent-color:var(--mag)"><b>${esc(x.nom)}</b></label>`).join("")}
 /* ===== Livraison et expédition ===== */
 const delOf=()=>{const r=document.querySelector('input[name="del"]:checked');if(!r)return null;if(r.value==="autre")return{type:"autre",zone:"Autre ville (frais à confirmer)",prix:null};return DELIV[Number(r.value)]||null};
@@ -438,9 +443,9 @@ function renderDel(){const has=DELIV.length>0;$("#delBox").hidden=!has;if(!has)r
 $("#delList").addEventListener("change",()=>renderCart());
 /* ===== Validation de la commande : enregistrement dans la base + WhatsApp ===== */
 function waText(L,tot,c,num,d){let t=`Bonjour Nafi Market, je voudrais commander${num?" (commande n° "+num+")":""} :\n`+L.map(x=>`- ${x.q} × ${x.nom} (${x.option}) = ${fmt(x.total)}`).join("\n")+`\nTotal produits : ${fmt(tot)}`+(d?`\n${d.type==="expedition"?"Expédition":"Livraison"} (${d.zone}) : ${feeTxt(d,tot)}\nTotal à payer : ${fmt(tot+(feeOf(d,tot)||0))}${feeOf(d,tot)===null?" + frais":""}`:"")+`\nNom : ${c.nom}\nTéléphone : ${c.tel}\nLivraison : ${c.lieu}`;if(c.precision)t+=`\nPrécision : ${c.precision}`;return t}
-async function saveOrder(L,tot,c,pay,d){
+async function saveOrder(L,tot,c,pay,d,ref){
  const id=(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).toUpperCase();
- const fields={client:c,lignes:L.map(x=>({id:x.id,nom:x.nom,option:x.option,qte:x.q,prixUnit:x.o.prix,total:x.total})),total:tot,statut:"nouvelle",paiement:"non payée",source:"site"};if(pay)fields.modePaiement=pay.nom;if(d){fields.zoneLivraison=d.zone.slice(0,60);const f=feeOf(d,tot);if(f!==null)fields.fraisLivraison=f}
+ const fields={client:c,lignes:L.map(x=>({id:x.id,nom:x.nom,option:x.option,qte:x.q,prixUnit:x.o.prix,total:x.total})),total:tot,statut:"nouvelle",paiement:"non payée",source:"site"};if(pay)fields.modePaiement=pay.nom;if(pay&&ref)fields.refPaiement=ref;if(d){fields.zoneLivraison=d.zone.slice(0,60);const f=feeOf(d,tot);if(f!==null)fields.fraisLivraison=f}
  const name=`projects/${FB.projectId}/databases/(default)/documents/boutiques/${FB.uid}/commandesSite/${id}`;
  const body={writes:[{update:{name,fields:toFs(fields).mapValue.fields},currentDocument:{exists:false},updateTransforms:[{fieldPath:"creeLe",setToServerValue:"REQUEST_TIME"}]}]};
  const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents:commit?key=${FB.apiKey}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
@@ -454,11 +459,11 @@ $("#form").addEventListener("submit",async e=>{e.preventDefault();const{L,tot}=r
  const pr=document.querySelector('input[name="pay"]:checked');const pay=PAY.length?(pr?PAY[Number(pr.value)]:null):null;
  const dl=DELIV.length?delOf():null;if(DELIV.length&&!dl){err.textContent="Choisissez votre zone de livraison ou d'expédition.";return}
  if(PAY.length&&!pay){err.textContent="Choisissez un moyen de paiement.";return}
- const fee=dl?feeOf(dl,tot):null,toPay=tot+(fee||0);
+ const fee=dl?feeOf(dl,tot):null,toPay=tot+(fee||0);const ref=pay?$("#payRef").value.trim().slice(0,40):"";
  const b=$("#send");b.disabled=true;b.textContent="Envoi en cours…";let num=null;
- try{num=await saveOrder(L,tot,c,pay,dl)}catch(x){console.warn("[Nafi] commande non enregistrée :",x.message)}
- const wa=`https://wa.me/${PHONE}?text=`+encodeURIComponent(waText(L,tot,c,num,dl)+(pay?`\nPaiement : ${pay.nom}`:""));
- const payHtml=pay?`<div class="note" style="margin-top:10px"><b>Paiement par ${esc(pay.nom)}</b><br>Numéro : <b>${esc(pay.numero)}</b>${pay.consigne?"<br>"+esc(pay.consigne):""}<br>${dl&&fee!==null?`Montant à payer : <b>${fmt(toPay)}</b> (produits ${fmt(tot)} + ${dl.type==="expedition"?"expédition":"livraison"} ${feeTxt(dl,tot)}).`:`Montant des produits : <b>${fmt(tot)}</b>, plus les frais de livraison qui vous seront confirmés.`} Votre commande est marquée payée après vérification par Nafi Market.</div>`:"";
+ try{num=await saveOrder(L,tot,c,pay,dl,ref)}catch(x){console.warn("[Nafi] commande non enregistrée :",x.message)}
+ const wa=`https://wa.me/${PHONE}?text=`+encodeURIComponent(waText(L,tot,c,num,dl)+(pay?`\nPaiement : ${pay.nom}`+(ref?` (transaction ${ref})`:""):""));
+ const payHtml=pay?`<div class="note" style="margin-top:10px"><b>Paiement par ${esc(pay.nom)}</b><br>Numéro : <b>${esc(pay.numero)}</b>${pay.consigne?"<br>"+esc(pay.consigne):""}<br>${dl&&fee!==null?`Montant à payer : <b>${fmt(toPay)}</b> (produits ${fmt(tot)} + ${dl.type==="expedition"?"expédition":"livraison"} ${feeTxt(dl,tot)}).`:`Montant des produits : <b>${fmt(tot)}</b>, plus les frais de livraison qui vous seront confirmés.`} ${ref?`<br>Numéro de transaction envoyé : <b>${esc(ref)}</b>.`:""} Votre commande est marquée payée après vérification par Nafi Market.</div>`:"";
  $("#done").innerHTML=num?`<div class="okbox"><b>Merci ${esc(c.nom)} ! Votre commande n° ${esc(num)} est bien enregistrée.</b><br>Nafi Market a reçu votre commande et vous appelle au ${esc(c.tel)} pour la confirmer. Vous n'avez rien d'autre à faire.</div>${payHtml}<p class="note" style="text-align:center">Une question ? <a href="${wa}" target="_blank" rel="noopener">Écrire sur WhatsApp</a> (facultatif)</p>`
   :`<div class="note"><b>Dernière étape :</b> envoyez votre commande sur WhatsApp pour que Nafi Market la reçoive.</div>${payHtml}<p><a class="btn btn-mag" style="width:100%" href="${wa}" target="_blank" rel="noopener">Envoyer ma commande sur WhatsApp</a></p>`;
  $("#done").hidden=false;b.disabled=false;b.textContent="Commander maintenant";
